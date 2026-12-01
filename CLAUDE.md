@@ -22,8 +22,8 @@ novas sem adaptação — é um negócio diferente.
   é o número do atendimento automático da Data10 na API do WhatsApp, que não
   recebe ligação; salvo sem máscara como `5583998217771` no código, pra montar
   link `wa.me`). O número antigo `+55 83 98831-9333` ficou só como telefone
-  no JSON-LD do `BaseLayout.astro` (ligação). E-mail
-  `diegovmr@protonmail.com`.
+  no JSON-LD do `BaseLayout.astro` (ligação). E-mail público
+  `contato@data10.app.br` (encaminhado pelo ImprovMX desde 01/12/2026).
 - **Público**: OSC, empresa (de MEI a grande porte) e pessoa física/coletivo
   sem CNPJ.
 - **Duas frentes de captação** (que o site vende em paralelo):
