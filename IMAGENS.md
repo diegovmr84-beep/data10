@@ -51,6 +51,13 @@ individual, já que vieram prontas, não baixadas por mim direto da página.
   automático 1200×630 via `getImage()` em `BlogPostLayout.astro`), pro preview
   ficar com foto, título e resumo ao compartilhar o link.
 
+- **Arquivo**: `src/assets/blog/dinheiro-sob-redoma-protecao.jpg`
+- **Usada em**: capa do post `src/content/blog/captar-recursos-por-leis-de-incentivo-caracteristicas-e-como-funciona.md`
+  (post automático do escritório — ver "Posts automáticos" no `CLAUDE.md`)
+- **Fonte**: Pexels — Pexels License. Enviada pelo Diego pelo chat (01/12/2026),
+  substituindo o card genérico que tinha saído no ar por esquecimento no
+  anexo original.
+
 ## Hero da home: ilustração animada, não foto
 
 Depois de testar foto no hero (ver histórico abaixo), o hero passou a usar

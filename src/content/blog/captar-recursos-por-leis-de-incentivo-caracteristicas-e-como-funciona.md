@@ -4,8 +4,8 @@ description: "Entenda como funcionam as leis de incentivo (Rouanet e esporte): a
 excerpt: "As principais características da captação por leis de incentivo: quem financia, limites de dedução, a necessidade de captar depois da aprovação e erros comuns."
 date: "2026-12-01"
 readingMinutes: 3
-cover: "../../assets/blog/captar-recursos-por-leis-de-incentivo-caracteristicas-e-como-funciona.png"
-coverAlt: "Card Data10 sobre captação por leis de incentivo"
+cover: "../../assets/blog/dinheiro-sob-redoma-protecao.jpg"
+coverAlt: "Mão colocando uma redoma de vidro sobre notas de dólar, moedas e um cartão de crédito, simbolizando recurso protegido"
 ---
 
 Leis de incentivo são um dos caminhos de captação mais conhecidos no Brasil, e também um dos mais mal entendidos. Neste artigo, a gente mostra **como elas funcionam na prática** e o que muda em relação a editais e patrocínio direto. Nada aqui é promessa de aprovação: cada projeto passa por análise do órgão responsável.
