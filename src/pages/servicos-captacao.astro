@@ -3,8 +3,12 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import reuniaoImg from '../assets/images/reuniao-captacao.jpg';
+import terzoLogo from '../assets/parceiros/terzo-contabilidade-texto-preto.webp';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const whatsappNumber = '5583998217771';
+const consultoriaMessage = 'Quero conhecer a consultoria';
+const consultoriaHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(consultoriaMessage)}`;
 
 const servicos = [
   {
@@ -35,13 +39,13 @@ const servicos = [
 ---
 
 <BaseLayout
-  title="Captação de Recursos"
-  description="Elaboração de projetos para lei de incentivo, recurso público, patrocínio, crédito e outras formas de captação, com acompanhamento e prestação de contas."
+  title="Consultoria em Captação de Recursos"
+  description="Atendimento pessoa a pessoa, do diagnóstico à prestação de contas, em parceria com a Terzo Contabilidade. Orçamento sob medida, depois de uma reunião com o Diego."
 >
   <PageHero
-    eyebrow="Serviços"
-    title="Captação de Recursos"
-    subtitle="Produção de projetos completos para captação de recurso, do diagnóstico inicial até a prestação de contas, para OSCs, empresas e pessoas físicas."
+    eyebrow="Degrau 2 · Atendimento pessoa a pessoa"
+    title="Consultoria"
+    subtitle="O Diego trabalha diretamente com você: produção do projeto e captação de recurso, do diagnóstico à prestação de contas, em parceria com a Terzo Contabilidade."
   />
   <p class="mx-auto -mt-6 max-w-4xl px-4 pb-2 text-sm text-ink-500 sm:px-6">
     Veja também o <a href={`${base}/sistema/`} class="font-medium text-emerald-700 underline underline-offset-2 hover:text-emerald-800">Data10 Recursos</a>, nosso sistema com os 7 caminhos de captação mapeados.
@@ -85,9 +89,48 @@ const servicos = [
 
       <div data-reveal class="mt-10 rounded-[--radius-card] bg-navy-900 p-10 text-center text-white">
         <h2 class="font-heading text-xl font-bold">Quer saber se seu projeto se encaixa?</h2>
-        <p class="mt-2 text-white/70">Fale conosco e vamos avaliar juntos qual mecanismo de captação faz mais sentido.</p>
-        <a href={`${base}/contato/`} class="mt-6 inline-block rounded-[--radius-control] bg-emerald-500 px-6 py-3 font-semibold text-navy-900 transition-colors hover:bg-emerald-600">
-          Fale conosco
+        <p class="mt-2 text-white/70">Orçamento sob medida, depois de uma reunião com o Diego. Valores combinados na conversa.</p>
+        <a
+          href={consultoriaHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-block rounded-[--radius-control] bg-emerald-500 px-6 py-3 font-semibold text-navy-900 transition-colors hover:bg-emerald-600"
+        >
+          Conhecer a consultoria
+        </a>
+        <p class="mt-3 text-xs text-white/50">WhatsApp → cadastro → reunião com o Diego.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+      <p class="text-sm font-semibold uppercase tracking-widest text-emerald-700">Parceria</p>
+      <h2 class="mt-3 font-heading text-2xl font-bold text-ink-900 sm:text-3xl">Consultoria em parceria com a Terzo Contabilidade</h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-ink-500">
+        A contabilidade e a prestação de contas do seu projeto ficam com um escritório de contabilidade parceiro,
+        a Terzo Contabilidade. Você ganha a produção do projeto e a captação com o Diego, e a parte contábil com
+        quem é especialista nisso.
+      </p>
+      <Image src={terzoLogo} alt="Terzo Contabilidade" width={200} height={79} class="mx-auto mt-8 h-auto w-[200px]" />
+    </div>
+  </section>
+
+  <section class="border-t border-border bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="rounded-[--radius-card] border border-border bg-white p-8 sm:p-10">
+        <p class="text-sm font-semibold uppercase tracking-widest text-emerald-700">Serviços extras de melhoria</p>
+        <h2 class="mt-3 font-heading text-xl font-bold text-ink-900">Quer organizar melhor a sua gestão?</h2>
+        <p class="mt-3 leading-relaxed text-ink-500">
+          Além da consultoria, o Diego também faz serviços à parte para melhorar a organização do cliente: um site
+          para dar mais transparência à pessoa jurídica, ou um sistema de controle melhor para o dia a dia.
+        </p>
+        <a
+          href={`${base}/sites-aplicativos/`}
+          class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 transition-colors hover:text-emerald-800"
+        >
+          Ver serviços extras de melhoria
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
     </div>

@@ -4,6 +4,9 @@ import PageHero from '../components/PageHero.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const sistemaUrl = 'https://recursos.data10.app.br';
+const whatsappNumber = '5583998217771';
+const sistemaMessage = 'Quero saber mais sobre o Data10 Recursos';
+const sistemaHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(sistemaMessage)}`;
 
 const etapas = [
   { n: 'Etapa 1', titulo: 'Grupo', body: 'O tipo de dinheiro que você busca: imposto, público, privado, renda própria, crédito, investidores ou habilitações e certificações.' },
@@ -89,19 +92,22 @@ const confianca = [
       </svg>
     </div>
     <div data-reveal class="relative mx-auto max-w-4xl px-4 sm:px-6">
-      <p class="text-sm font-semibold uppercase tracking-widest text-emerald-400">Produto</p>
+      <p class="text-sm font-semibold uppercase tracking-widest text-emerald-400">Degrau 3 · Para quem já sabe produzir projeto</p>
       <h1 class="mt-4 font-heading text-3xl font-extrabold leading-tight sm:text-4xl">Data10 Recursos</h1>
       <p class="mt-2 text-lg font-medium text-emerald-300">Produtor de Projetos — do objetivo ao projeto pronto para captar</p>
       <p class="mt-4 max-w-2xl text-lg leading-relaxed text-white/75">
-        Diga o que a sua organização precisa. O sistema mostra os caminhos de captação possíveis, confere as regras
-        em fonte oficial e conduz você, etapa por etapa, até o documento no formato que cada fonte exige.
+        Pra pessoa jurídica ou física que já domina a produção de projetos, mas não tem tempo ou as ferramentas que
+        o sistema oferece: validação de regras, orçamento e documentos prontos. Diga o que a sua organização
+        precisa, e o sistema mostra os caminhos de captação possíveis, confere as regras em fonte oficial e conduz
+        você, etapa por etapa, até o documento no formato que cada fonte exige. O acesso inclui treinamento
+        híbrido (online e presencial), com duração conforme o aprendizado de cada cliente.
       </p>
       <div class="mt-8 flex flex-wrap gap-4">
         <a href={sistemaUrl} target="_blank" rel="noopener noreferrer" class="rounded-[--radius-control] bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-navy-900 shadow-[0_8px_24px_rgba(16,185,129,0.35)] transition-colors hover:bg-emerald-600">
           Acessar o sistema
         </a>
-        <a href={`${base}/contato/`} class="rounded-[--radius-control] border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5">
-          Falar sobre o sistema
+        <a href={sistemaHref} target="_blank" rel="noopener noreferrer" class="rounded-[--radius-control] border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5">
+          Falar com o Diego
         </a>
       </div>
     </div>
@@ -166,19 +172,45 @@ const confianca = [
     </div>
   </section>
 
-  <section class="border-t border-border bg-navy-900 py-16 text-center text-white sm:py-20">
-    <div data-reveal class="mx-auto max-w-2xl px-4 sm:px-6">
-      <h2 class="font-heading text-2xl font-bold sm:text-3xl">Consultoria ou sistema, ou os dois</h2>
-      <p class="mt-3 text-white/70">
-        Você pode usar o Data10 Recursos por conta própria, ou contar com a <a href={`${base}/servicos-captacao/`} class="font-medium text-emerald-400 underline underline-offset-2 hover:text-emerald-300">consultoria completa</a> pra conduzir o processo junto com você.
-      </p>
-      <div class="mt-6 flex flex-wrap justify-center gap-4">
-        <a href={sistemaUrl} target="_blank" rel="noopener noreferrer" class="rounded-[--radius-control] bg-emerald-500 px-6 py-3 font-semibold text-navy-900 transition-colors hover:bg-emerald-600">
-          Acessar o sistema
-        </a>
-        <a href={`${base}/contato/`} class="rounded-[--radius-control] border border-white/30 px-6 py-3 font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5">
-          Fale conosco
-        </a>
+  <section class="border-t border-border bg-navy-900 py-16 text-white sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div data-reveal class="text-center">
+        <h2 class="font-heading text-2xl font-bold sm:text-3xl">O caminho em 3 degraus</h2>
+        <p class="mx-auto mt-3 max-w-xl text-white/70">
+          O Data10 Recursos é o terceiro degrau. Veja onde ele se encaixa no caminho da Data10:
+        </p>
+      </div>
+
+      <div data-reveal-group class="mt-10 grid gap-5 sm:grid-cols-3">
+        <div data-reveal class="rounded-[--radius-card] border border-white/10 bg-white/5 p-6">
+          <p class="text-xs font-semibold uppercase tracking-wide text-emerald-400">Degrau 1</p>
+          <h3 class="mt-1.5 font-heading font-bold">Assistente Data10 - WhatsApp</h3>
+          <p class="mt-2 text-sm text-white/70">Pra ficar por dentro da captação, sem compromisso.</p>
+          <a href={`${base}/assistente-whatsapp/`} class="mt-3 inline-block text-sm font-semibold text-emerald-400 hover:text-emerald-300">Conhecer o Assistente →</a>
+        </div>
+        <div data-reveal class="rounded-[--radius-card] border border-white/10 bg-white/5 p-6">
+          <p class="text-xs font-semibold uppercase tracking-wide text-emerald-400">Degrau 2</p>
+          <h3 class="mt-1.5 font-heading font-bold">Consultoria</h3>
+          <p class="mt-2 text-sm text-white/70">Pra quem quer o Diego cuidando do processo com você.</p>
+          <a href={`${base}/servicos-captacao/`} class="mt-3 inline-block text-sm font-semibold text-emerald-400 hover:text-emerald-300">Conhecer a consultoria →</a>
+        </div>
+        <div data-reveal class="rounded-[--radius-card] border border-emerald-500/40 bg-emerald-500/10 p-6">
+          <p class="text-xs font-semibold uppercase tracking-wide text-emerald-400">Degrau 3 · Você está aqui</p>
+          <h3 class="mt-1.5 font-heading font-bold">Data10 Recursos</h3>
+          <p class="mt-2 text-sm text-white/70">Pra quem já sabe produzir projeto e quer ferramenta própria.</p>
+        </div>
+      </div>
+
+      <div data-reveal class="mt-10 text-center">
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href={sistemaUrl} target="_blank" rel="noopener noreferrer" class="rounded-[--radius-control] bg-emerald-500 px-6 py-3 font-semibold text-navy-900 transition-colors hover:bg-emerald-600">
+            Acessar o sistema
+          </a>
+          <a href={sistemaHref} target="_blank" rel="noopener noreferrer" class="rounded-[--radius-control] border border-white/30 px-6 py-3 font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5">
+            Falar com o Diego
+          </a>
+        </div>
+        <p class="mt-4 text-sm text-white/50">Acesso e valores combinados com o Diego, pelo WhatsApp.</p>
       </div>
     </div>
   </section>
