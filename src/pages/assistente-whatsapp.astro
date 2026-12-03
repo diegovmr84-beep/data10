@@ -1,43 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import catalogo from '../data/pacotes.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const whatsappNumber = '5583998217771';
 const assinarMessage = 'Quero conhecer o Assistente';
 const assinarHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(assinarMessage)}`;
 
-const pacotes = [
-  {
-    nome: 'Básico',
-    beneficio: 'Pra quem quer começar a se organizar sozinho.',
-    itens: [
-      'Editais da semana da sua área e do seu estado, toda segunda-feira',
-      'Ideias de captação sem lei de incentivo, com resumo e cuidados antes de começar',
-      'Lembretes de vencimento da assinatura',
-    ],
-  },
-  {
-    nome: 'Padrão',
-    beneficio: 'Tudo do Básico, com mais apoio pra sair do papel.',
-    itens: [
-      'Tudo do pacote Básico',
-      'Passo a passo de cada ideia de captação',
-      'Modelo resumido de projeto por forma de captação',
-      'Checklist de documentos de cada habilitação',
-    ],
-    destaque: true,
-  },
-  {
-    nome: 'Premium',
-    beneficio: 'Tudo do Padrão, com a Data10 produzindo com você.',
-    itens: [
-      'Tudo do pacote Padrão',
-      'Até 2 projetos por ano produzidos com a Data10',
-      'Vagas limitadas a 10 assinantes',
-    ],
-  },
-];
+// Itens de cada pacote: mesmo catálogo do bot do WhatsApp (escritório, ADR 0044), sem preço.
+const anterior: Record<string, string | null> = { basico: null, padrao: 'basico', premium: 'padrao' };
+const pacotes = catalogo.pacotes.map((p) => ({
+  nome: p.nome,
+  beneficio: p.resumo,
+  itens: [
+    ...(anterior[p.id] ? [`Tudo do pacote ${catalogo.pacotes.find((x) => x.id === anterior[p.id])?.nome}`] : []),
+    ...catalogo.itens
+      .filter((i) => i.situacao === 'no_ar' && i.pacotes.includes(p.id) && !(anterior[p.id] && i.pacotes.includes(anterior[p.id]!)))
+      .map((i) => i.titulo),
+    ...(p.id === 'premium' ? ['Vagas limitadas'] : []),
+  ],
+  destaque: p.id === 'padrao',
+}));
 ---
 
 <BaseLayout
