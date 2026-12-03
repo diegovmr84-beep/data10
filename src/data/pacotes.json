@@ -1,0 +1,232 @@
+{
+  "pacotes": [
+    {
+      "id": "basico",
+      "nome": "Básico",
+      "resumo": "Pra quem quer começar a se organizar sozinho."
+    },
+    {
+      "id": "padrao",
+      "nome": "Padrão",
+      "resumo": "Tudo do Básico, com mais apoio pra sair do papel."
+    },
+    {
+      "id": "premium",
+      "nome": "Premium",
+      "resumo": "Tudo do Padrão, com a Data10 produzindo com você."
+    }
+  ],
+  "itens": [
+    {
+      "id": "editais",
+      "titulo": "Editais da semana",
+      "descricao": "Lista de editais abertos da área e do estado do Assinante e de editais nacionais, atualizada toda semana, com a fonte e o link oficial.",
+      "palavra": "EDITAIS",
+      "pacotes": [
+        "basico",
+        "padrao",
+        "premium"
+      ],
+      "situacao": "no_ar"
+    },
+    {
+      "id": "edital_detalhe",
+      "titulo": "Detalhe do edital",
+      "descricao": "Resumo de um edital da lista, com quem pode participar e o prazo como está no edital.",
+      "palavra": "EDITAL e o número",
+      "pacotes": [
+        "basico",
+        "padrao",
+        "premium"
+      ],
+      "situacao": "no_ar"
+    },
+    {
+      "id": "ideias",
+      "titulo": "Ideias de captação sem lei de incentivo",
+      "descricao": "Ideias de captação sem lei de incentivo escolhidas pela área do Assinante, com o resumo e os cuidados antes de começar.",
+      "palavra": "IDEIAS",
+      "pacotes": [
+        "basico",
+        "padrao",
+        "premium"
+      ],
+      "situacao": "no_ar"
+    },
+    {
+      "id": "lembrete_assinatura",
+      "titulo": "Lembretes da assinatura",
+      "descricao": "Aviso antes do vencimento e no dia do vencimento da assinatura.",
+      "palavra": null,
+      "pacotes": [
+        "basico",
+        "padrao",
+        "premium"
+      ],
+      "situacao": "no_ar"
+    },
+    {
+      "id": "conta",
+      "titulo": "Comandos da conta",
+      "descricao": "Pedir a renovação, desligar e religar os avisos e apagar os próprios dados.",
+      "palavra": "RENOVAR, SAIR, AVISOS e APAGAR",
+      "pacotes": [
+        "basico",
+        "padrao",
+        "premium"
+      ],
+      "situacao": "no_ar"
+    },
+    {
+      "id": "falar_diego",
+      "titulo": "Falar com o Diego",
+      "descricao": "O Assinante informa o assunto e o melhor horário, e o Diego retorna no prazo informado na conversa.",
+      "palavra": null,
+      "pacotes": [
+        "basico",
+        "padrao",
+        "premium"
+      ],
+      "situacao": "no_ar"
+    },
+    {
+      "id": "ideias_passo",
+      "titulo": "Passo a passo das ideias",
+      "descricao": "O passo a passo de cada ideia de captação sem lei de incentivo.",
+      "palavra": "IDEIAS",
+      "pacotes": [
+        "padrao",
+        "premium"
+      ],
+      "situacao": "no_ar"
+    },
+    {
+      "id": "modelo",
+      "titulo": "Modelos de projeto",
+      "descricao": "Modelo de projeto para se orientar em cada forma de captação disponível (leis de incentivo, recurso público e recurso privado), também em Word. Não inclui a escrita do projeto.",
+      "palavra": "MODELO",
+      "pacotes": [
+        "padrao",
+        "premium"
+      ],
+      "situacao": "no_ar"
+    },
+    {
+      "id": "documentos",
+      "titulo": "Checklist de documentos",
+      "descricao": "Lista de certidões, registros e certificações das habilitações disponíveis, com a base legal.",
+      "palavra": "DOCUMENTOS",
+      "pacotes": [
+        "padrao",
+        "premium"
+      ],
+      "situacao": "no_ar"
+    },
+    {
+      "id": "prazos",
+      "titulo": "Aviso de prazo de edital",
+      "descricao": "O Assinante marca os editais que quer acompanhar e recebe aviso antes do prazo.",
+      "palavra": "QUERO e o número; PRAZOS",
+      "pacotes": [
+        "padrao",
+        "premium"
+      ],
+      "situacao": "no_ar"
+    },
+    {
+      "id": "certidoes",
+      "titulo": "Validade das certidões",
+      "descricao": "O Assinante anota a validade das suas certidões e recebe aviso antes de vencerem.",
+      "palavra": "CERTIDOES",
+      "pacotes": [
+        "padrao",
+        "premium"
+      ],
+      "situacao": "no_ar"
+    },
+    {
+      "id": "projeto",
+      "titulo": "Produção de projeto com a Data10",
+      "descricao": "Projetos produzidos com a Data10 (lei de incentivo, edital ou plano de captação sem incentivo), na quantidade por ano informada no resumo da contratação, com revisão do Diego. Vagas limitadas.",
+      "palavra": "PROJETO",
+      "pacotes": [
+        "premium"
+      ],
+      "situacao": "no_ar"
+    },
+    {
+      "id": "acompanhamento",
+      "titulo": "Acompanhamento do projeto inscrito",
+      "descricao": "Avisos de habilitação, diligência, resultado e recurso do projeto inscrito com a Data10.",
+      "palavra": "ACOMPANHAMENTO",
+      "pacotes": [
+        "premium"
+      ],
+      "situacao": "no_ar"
+    },
+    {
+      "id": "duvidas",
+      "titulo": "Respostas a dúvidas frequentes",
+      "descricao": "Respostas a dúvidas frequentes sobre captação.",
+      "palavra": null,
+      "pacotes": [
+        "padrao",
+        "premium"
+      ],
+      "situacao": "em_preparacao"
+    },
+    {
+      "id": "calendario",
+      "titulo": "Calendário das leis",
+      "descricao": "Calendário das janelas de inscrição das leis de incentivo.",
+      "palavra": null,
+      "pacotes": [
+        "basico",
+        "padrao",
+        "premium"
+      ],
+      "situacao": "em_preparacao"
+    },
+    {
+      "id": "prestacao",
+      "titulo": "Lembretes de prestação de contas",
+      "descricao": "Lembretes dos prazos de prestação de contas.",
+      "palavra": null,
+      "pacotes": [
+        "premium"
+      ],
+      "situacao": "em_preparacao"
+    },
+    {
+      "id": "declaracoes",
+      "titulo": "Modelos de declarações",
+      "descricao": "Modelos de declarações com visto.",
+      "palavra": null,
+      "pacotes": [
+        "padrao",
+        "premium"
+      ],
+      "situacao": "em_preparacao"
+    },
+    {
+      "id": "perguntas",
+      "titulo": "Perguntas livres",
+      "descricao": "Perguntas livres sobre captação.",
+      "palavra": null,
+      "pacotes": [
+        "premium"
+      ],
+      "situacao": "em_preparacao"
+    },
+    {
+      "id": "conversa_mensal",
+      "titulo": "Conversa mensal com o Diego",
+      "descricao": "Uma conversa por mês com o Diego.",
+      "palavra": null,
+      "pacotes": [
+        "premium"
+      ],
+      "situacao": "em_preparacao"
+    }
+  ]
+}
