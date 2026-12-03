@@ -1,6 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+// O que cada pacote entrega vem do mesmo catálogo do Assistente no WhatsApp (escritório, ADR 0044).
+// Função nova no bot → PR automático em rascunho trocando src/data/pacotes.json. Sem preço nem número.
+import catalogo from '../data/pacotes.json';
+
+type Item = (typeof catalogo.itens)[number];
+const noAr = catalogo.itens.filter((i) => i.situacao === 'no_ar');
+const anterior: Record<string, string | null> = { basico: null, padrao: 'basico', premium: 'padrao' };
+const doPacote = (id: string): Item[] =>
+  noAr.filter((i) => i.pacotes.includes(id) && !(anterior[id] && i.pacotes.includes(anterior[id]!)));
+const nomeDe = (id: string) => catalogo.pacotes.find((p) => p.id === id)?.nome ?? id;
+const emPreparacao = catalogo.itens.filter((i) => i.situacao === 'em_preparacao');
 ---
 
 <BaseLayout
@@ -11,22 +22,29 @@ import PageHero from '../components/PageHero.astro';
   <PageHero eyebrow="Legal" title="Termos de contratação dos pacotes por assinatura" />
 
   <article class="prose-article termos mx-auto max-w-3xl px-4 py-14 sm:px-6">
-    <p class="text-sm text-ink-500">Versão 1, publicada em 1º de dezembro de 2026</p>
+    <p class="text-sm text-ink-500">Versão 2, publicada em 3 de dezembro de 2026</p>
     <p><strong>Fornecedora:</strong> Diego Valois da Mota Ribeiro, microempreendedor individual (MEI), inscrito no CNPJ sob o nº 63.715.215/0001-09, com endereço em João Pessoa/PB, e-mail <a href="mailto:contato@data10.app.br">contato@data10.app.br</a>, site data10.app.br, que usa o nome de marca "Data10" ("Data10").</p>
     <p><strong>Assinante:</strong> a pessoa física ou jurídica identificada no cadastro feito pelo WhatsApp, que aceita estes Termos ("Assinante").</p>
     <h2>Cláusula 1. Objeto: o que cada pacote entrega</h2>
     <p>1.1. Estes Termos regem a assinatura de um dos pacotes da Data10, <strong>Básico</strong>, <strong>Padrão</strong> ou <strong>Premium</strong>, usados pelo WhatsApp da Data10. O Assinante pede o conteúdo pelo menu ou escrevendo a palavra indicada em cada item.</p>
     <p>1.2. Para usar os pacotes, o Assinante precisa estar com a assinatura em dia (ou na carência da cláusula 6.2) e ter dado o aceite destes Termos e da Política de Privacidade.</p>
-    <p>1.3. <strong>Pacote Básico</strong> entrega:</p>
-    <ul class="alineas"><li>a) <strong>Editais da semana (palavra EDITAIS):</strong> toda segunda-feira, depois das 7h, fica pronta a lista de editais abertos da área e do estado do Assinante e dos editais nacionais. Cada mensagem traz até 8 (oito) editais, do prazo mais perto ao mais longe, com prazo, valor, fonte e link quando vierem do edital. O prazo e o valor estão como no edital, e o Assinante deve conferir sempre no link oficial;</li><li>b) <strong>Ideias de captação sem lei de incentivo (palavra IDEIAS):</strong> ideias da biblioteca da Data10 (patrocínio direto, bazar, eventos, venda de produtos, clube de vantagens, campanhas e outras), escolhidas pela área do Assinante. Cada ideia traz o <strong>resumo</strong> e os <strong>cuidados antes de começar</strong>;</li><li>c) <strong>Lembretes de vencimento da assinatura:</strong> 7 dias antes e no dia do vencimento (cláusula 6.1);</li><li>d) <strong>Comandos da conta:</strong> RENOVAR (pedido de renovação), SAIR e AVISOS (desligar e religar avisos) e APAGAR (apagar os dados, cláusula 15);</li><li>e) <strong>Falar com o Diego:</strong> o Assinante informa o assunto e o melhor horário, e o Diego retorna em até <strong>1 (um) dia útil</strong>.</li></ul>
-    <p>1.4. <strong>Pacote Padrão</strong> entrega tudo o que o Básico entrega e mais:</p>
-    <ul class="alineas"><li>a) o <strong>passo a passo</strong> de cada ideia de captação do item 1.3, b;</li><li>b) <strong>Modelo de projeto (palavra MODELO):</strong> o modelo resumido de cada forma de captação disponível (hoje 15, em leis de incentivo, recurso público e recurso privado). O modelo traz o resumo da forma, a estrutura do projeto, as perguntas para responder antes, os documentos, os impedimentos, onde se inscrever, as janelas de inscrição e as normas vigentes com a data da checagem. <strong>É um modelo para se orientar: o Padrão não inclui a escrita do projeto</strong>;</li><li>c) <strong>Checklist de documentos (palavra DOCUMENTOS):</strong> a lista de certidões, registros e certificações de cada habilitação disponível, com a base legal. Hoje são 9: certidões, estatuto no MROSC, CMAS, CMDCA, Conselho do Idoso, CEBAS, OSCIP, Ponto de Cultura e Lei Pelé.</li></ul>
-    <p>1.5. <strong>Pacote Premium</strong> entrega tudo o que o Padrão entrega e mais:</p>
-    <ul class="alineas"><li>a) <strong>Produção de projeto com a Data10 (palavra PROJETO):</strong> até <strong>2 (dois) projetos por ano de assinatura</strong>. Cada projeto pode ser de lei de incentivo, de edital ou um plano de captação sem incentivo. O Assinante escolhe o tipo e descreve o projeto pelo WhatsApp. Pedido cancelado não conta no limite. <strong>Projeto além do limite</strong> só é feito com a liberação da Data10 e é cobrado à parte, com orçamento informado por escrito antes do início. A produção do extra só começa depois do aceite do Assinante;</li><li>b) a produção começa quando a Data10 confirma o pedido. <strong>O prazo de entrega de cada projeto é combinado no início de cada pedido</strong> e fica registrado por escrito no WhatsApp. O prazo leva em conta o edital ou a janela de inscrição, se houver. O projeto passa pela revisão do Diego antes da entrega. Se o Assinante atrasar o envio das informações e dos documentos pedidos (cláusula 11.5), o prazo combinado se estende pelo mesmo tempo do atraso;</li><li>c) <strong>vagas limitadas</strong> a 10 (dez) assinantes. Sem vaga, o interessado pode entrar na lista de espera.</li></ul>
+    <p>1.3. O que cada pacote entrega está abaixo. A lista é a mesma que o Assistente usa no WhatsApp e é atualizada quando a Data10 inclui uma função (cláusula 1.7). O Padrão inclui tudo o que o Básico entrega, e o Premium, tudo o que o Padrão entrega.</p>
+    {catalogo.pacotes.map((p) => (
+      <Fragment>
+        <h3>Pacote {p.nome}{anterior[p.id] && <span class="font-normal"> (tudo do {nomeDe(anterior[p.id]!)} e mais)</span>}</h3>
+        <ul>
+          {doPacote(p.id).map((i) => (
+            <li><strong>{i.titulo}{i.palavra && ` (${i.palavra})`}:</strong> {i.descricao}</li>
+          ))}
+        </ul>
+      </Fragment>
+    ))}
+    <p>1.4. <strong>Resumo da contratação.</strong> Antes de pagar, o Assinante recebe no WhatsApp o resumo da contratação, com o pacote, o plano, a forma de pagamento, o preço, o preço de lançamento quando valer para ele, as vagas e, no Premium, o número de projetos por ano. O resumo aceito pelo Assinante <strong>faz parte destes Termos</strong>. Se houver diferença entre o resumo e estes Termos, vale o que for mais favorável ao Assinante.</p>
+    <p>1.5. <strong>Produção de projeto no Premium.</strong></p>
+    <ul class="alineas"><li>a) O Assinante escolhe o tipo de projeto (lei de incentivo, edital ou plano de captação sem incentivo) e o descreve pelo WhatsApp. Pedido cancelado não conta no limite. <strong>Projeto além do limite</strong> só é feito com a liberação da Data10 e é cobrado à parte, com orçamento informado por escrito antes do início. A produção do extra só começa depois do aceite do Assinante;</li><li>b) a produção começa quando a Data10 confirma o pedido. <strong>O prazo de entrega de cada projeto é combinado no início de cada pedido</strong> e fica registrado por escrito no WhatsApp. O prazo leva em conta o edital ou a janela de inscrição, se houver. O projeto passa pela revisão do Diego antes da entrega. Se o Assinante atrasar o envio das informações e dos documentos pedidos (cláusula 11.5), o prazo combinado se estende pelo mesmo tempo do atraso;</li><li>c) as <strong>vagas do Premium são limitadas</strong> e informadas no WhatsApp. Sem vaga, o interessado pode entrar na lista de espera.</li></ul>
     <p>1.6. <strong>Funções em preparação.</strong> Os itens abaixo <strong>não fazem parte</strong> do pacote contratado nem do preço:</p>
-    <ul><li>alerta de prazos dos editais e calendário das leis;</li><li>respostas a dúvidas frequentes;</li><li>lembretes de diligência, resultado e prestação de contas;</li><li>aviso de vencimento de certidões;</li><li>modelos de declarações com visto;</li><li>perguntas livres;</li><li>conversa mensal com o Diego.</li></ul>
-    <p>Se a Data10 passar a oferecer algum deles, ela avisa o Assinante, e o item entra no pacote <strong>sem custo extra</strong> até o fim do período já pago.</p>
-    <p>1.7. A quantidade de editais, ideias, modelos e habilitações pode mudar com as fontes e as normas. A Data10 não reduz o conteúdo do pacote durante o período pago. Se uma forma de captação ou uma habilitação sair da lista porque a norma mudou, a Data10 explica o motivo.</p>
+    <ul>{emPreparacao.map((i) => <li>{i.titulo.charAt(0).toLowerCase() + i.titulo.slice(1)};</li>)}</ul>
+    <p>1.7. <strong>Funções novas.</strong> A Data10 pode incluir funções novas no pacote, <strong>sem custo extra</strong>. Ela avisa o Assinante, e a lista da cláusula 1.3 é atualizada. Incluir função não muda o preço nem exige novo aceite. A Data10 não reduz o conteúdo do pacote durante o período pago, e tirar uma função segue a cláusula 3.3. A quantidade de editais, ideias, modelos e habilitações muda com as fontes e as normas. Se uma forma de captação ou uma habilitação sair da lista porque a norma mudou, a Data10 explica o motivo.</p>
     <h2>Cláusula 2. Sem garantia de aprovação nem de captação</h2>
     <p>2.1. A Data10 se obriga a prestar o serviço com cuidado e técnica (obrigação de meio). <strong>A Data10 não garante a aprovação de projeto, a habilitação em edital, a captação de recursos nem qualquer resultado</strong> junto a órgãos públicos, patrocinadores ou financiadores. Essas decisões são de terceiros.</p>
     <p>2.2. Editais, prazos e regras vêm de fontes públicas e podem ser mudados pelo órgão responsável. A Data10 informa a fonte. Cabe ao Assinante conferir o edital oficial antes de se inscrever.</p>
@@ -34,7 +52,7 @@ import PageHero from '../components/PageHero.astro';
     <p>3.1. A contratação é feita a distância, pelo WhatsApp e pela página de pagamento. Antes de pagar, o Assinante recebe um resumo destes Termos e o link para o texto completo, que pode ser salvo e impresso. O resumo mostra em destaque:</p>
     <ul><li>o conteúdo do pacote (cláusula 1);</li><li>o preço, com o de lançamento, se valer para o Assinante;</li><li>as cláusulas que limitam direitos: fidelidade e multa do plano anual, com a fórmula e um exemplo.</li></ul>
     <p>3.2. O aceite destes Termos e da Política de Privacidade fica registrado com data e versão. A Data10 confirma o recebimento do aceite e do pagamento pelo mesmo canal.</p>
-    <p>3.3. Ao mudar estes Termos, a Data10 avisa o Assinante com <strong>30 (trinta) dias</strong> de antecedência. A mudança só vale para o Assinante depois de novo aceite e nunca vale para o período já pago. Quem não aceitar pode cancelar sem multa.</p>
+    <p>3.3. Ao mudar estes Termos (a inclusão de funções da cláusula 1.7 não é mudança), a Data10 avisa o Assinante com <strong>30 (trinta) dias</strong> de antecedência. A mudança só vale para o Assinante depois de novo aceite e nunca vale para o período já pago. Quem não aceitar pode cancelar sem multa.</p>
     <h2>Cláusula 4. Planos e formas de pagamento</h2>
     <p>4.1. <strong>Plano mensal:</strong> vale por 1 (um) mês a partir da confirmação do pagamento. O pagamento pode ser:</p>
     <ul class="alineas"><li>a) por Pix, a cada mês; ou</li><li>b) por cartão de crédito à vista, a cada mês.</li></ul>
@@ -42,34 +60,18 @@ import PageHero from '../components/PageHero.astro';
     <p>4.2. <strong>Plano anual:</strong> vale por 12 (doze) meses a partir da confirmação do primeiro pagamento. Custa menos que 12 mensalidades do mesmo pacote. O pagamento pode ser:</p>
     <ul class="alineas"><li>a) à vista, por Pix ou cartão de crédito; ou</li><li>b) em 12 (doze) cobranças mensais recorrentes no cartão de crédito.</li></ul>
     <p>No plano anual há <strong>fidelidade de 12 meses</strong>, nos termos da cláusula 9.</p>
-    <p>4.3. <strong>Preços.</strong> Os preços são iguais para todos os assinantes do mesmo pacote, plano e fase de preço e são divulgados antes da contratação.</p>
-    <p><strong>Preço cheio:</strong></p>
-    <div class="tabela"><table>
-    <thead><tr><th scope="col">Pacote</th><th scope="col">Mensal (por mês)</th><th scope="col">Anual à vista</th><th scope="col">Anual em 12 cobranças no cartão</th></tr></thead>
-    <tbody>
-    <tr><td>Básico</td><td>R$ 230,00</td><td>R$ 2.350,00</td><td>12 × R$ 195,84 (total R$ 2.350,08)</td></tr>
-    <tr><td>Padrão</td><td>R$ 380,00</td><td>R$ 3.900,00</td><td>12 × R$ 325,00 (total R$ 3.900,00)</td></tr>
-    <tr><td>Premium</td><td>R$ 760,00</td><td>R$ 7.800,00</td><td>12 × R$ 650,00 (total R$ 7.800,00)</td></tr>
-    </tbody></table></div>
-    <p><strong>Preço de lançamento</strong> (só para os assinantes da cláusula 5.3):</p>
-    <div class="tabela"><table>
-    <thead><tr><th scope="col">Pacote</th><th scope="col">Mensal (por mês)</th><th scope="col">Anual à vista</th><th scope="col">Anual em 12 cobranças no cartão</th></tr></thead>
-    <tbody>
-    <tr><td>Básico</td><td>R$ 167,00</td><td>R$ 1.706,30</td><td>12 × R$ 142,20 (total R$ 1.706,40)</td></tr>
-    <tr><td>Padrão</td><td>R$ 278,00</td><td>R$ 2.853,16</td><td>12 × R$ 237,77 (total R$ 2.853,24)</td></tr>
-    <tr><td>Premium</td><td>R$ 445,00</td><td>R$ 4.567,11</td><td>12 × R$ 380,60 (total R$ 4.567,20)</td></tr>
-    </tbody></table></div>
+    <p>4.3. <strong>Preços.</strong> Os preços são iguais para todos os assinantes do mesmo pacote, plano e fase de preço. Eles são informados no WhatsApp, na escolha do pacote e no resumo da contratação (cláusula 1.4), <strong>antes do pagamento</strong>, junto com o preço de lançamento quando valer para o Assinante.</p>
     <p>4.4. <strong>Pix e cartão de crédito são cobrados pela plataforma de pagamento Asaas</strong>, que também emite as notas fiscais. O Assinante paga pelo link ou pelo código Pix enviado pela Data10 no WhatsApp. A Data10 nunca pede senha de cartão nem de banco.</p>
     <p>4.5. A nota fiscal de serviço é emitida a cada pagamento e enviada ao e-mail informado.</p>
     <h2>Cláusula 5. Preço durante o plano, reajuste e preço de lançamento</h2>
     <p>5.1. O preço não muda durante o período já contratado: o mês pago, no plano mensal, e os 12 meses, no anual.</p>
     <p>5.2. Reajuste só vale para o período seguinte, com aviso de <strong>30 (trinta) dias</strong> de antecedência. O Assinante pode recusar e cancelar sem multa. Pagar ou renovar depois do aviso significa aceitar o novo preço.</p>
-    <p>5.3. <strong>Preço de lançamento.</strong> Os <strong>10 (dez) primeiros assinantes</strong> pagam o preço de lançamento da tabela da cláusula 4.3, no pacote e no plano que escolherem. Conta como um dos 10 primeiros quem tiver o <strong>primeiro pagamento confirmado</strong>. Link não pago e pagamento de teste não contam.</p>
-    <p>5.4. A Data10 informa no WhatsApp, antes do pagamento, se ainda há vaga no preço de lançamento. Preenchidas as 10 vagas, as novas contratações seguem o preço cheio.</p>
+    <p>5.3. <strong>Preço de lançamento.</strong> Os <strong>primeiros assinantes</strong>, na quantidade de vagas informada no WhatsApp, pagam o preço de lançamento informado antes do pagamento (cláusula 4.3), no pacote e no plano que escolherem. Conta como um desses primeiros assinantes quem tiver o <strong>primeiro pagamento confirmado</strong>. Link não pago e pagamento de teste não contam.</p>
+    <p>5.4. A Data10 informa no WhatsApp, antes do pagamento, se ainda há vaga no preço de lançamento. Preenchidas as vagas, as novas contratações seguem o preço cheio.</p>
     <p>5.5. <strong>O Assinante de lançamento mantém o preço de lançamento em todas as renovações, enquanto não cancelar a assinatura.</strong> O reajuste da cláusula 5.2 não se aplica a ele. Se pagar em atraso, com a assinatura suspensa (cláusula 6.2), recupera o preço de lançamento junto com os demais direitos. O preço de lançamento termina só quando:</p>
     <ul class="alineas"><li>a) o Assinante cancela a assinatura; ou</li><li>b) a Data10 encerra a assinatura por falta de pagamento (cláusula 8.5, b).</li></ul>
     <p>Uma nova contratação depois disso segue o preço vigente.</p>
-    <p>5.6. Se o Assinante de lançamento trocar de pacote, mantém o preço de lançamento no novo pacote, pela tabela da cláusula 4.3. No Premium, a troca depende de vaga (cláusula 1.5, c).</p>
+    <p>5.6. Se o Assinante de lançamento trocar de pacote, mantém o preço de lançamento do novo pacote, informado no WhatsApp. No Premium, a troca depende de vaga (cláusula 1.5, c).</p>
     <p>5.7. Se o Assinante de lançamento cancelar o plano anual, a multa da cláusula 9 é calculada com os preços de lançamento que ele contratou.</p>
     <h2>Cláusula 6. Vencimento, carência e renovação</h2>
     <p>6.1. A Data10 avisa pelo WhatsApp 7 (sete) dias antes do vencimento e no dia do vencimento. O Assinante pode desligar avisos com SAIR, mas os avisos de cobrança do plano em vigor continuam.</p>
@@ -96,10 +98,10 @@ import PageHero from '../components/PageHero.astro';
     <h2>Cláusula 9. Fidelidade e multa (só no plano anual)</h2>
     <p>9.1. O plano anual custa menos que 12 mensalidades em troca do compromisso de 12 meses. Se o Assinante cancelar depois do prazo de arrependimento e antes do fim dos 12 meses, devolve <strong>só o desconto que já recebeu nos meses usados</strong>:</p>
     <p class="formula"><strong>Multa = (Preço mensal − Preço anual ÷ 12) × U</strong></p>
-    <ul><li><strong>Preço mensal</strong> e <strong>Preço anual</strong> são os do mesmo pacote, na tabela da cláusula 4.3 vigente quando o Assinante contratou. Para o Assinante de lançamento, valem os preços de lançamento (cláusula 5.7);</li><li><strong>U</strong> é o número de meses já usados até o pedido de cancelamento.</li></ul>
+    <ul><li><strong>Preço mensal</strong> e <strong>Preço anual</strong> são os do mesmo pacote, informados no resumo da contratação (cláusula 1.4). Para o Assinante de lançamento, valem os preços de lançamento (cláusula 5.7);</li><li><strong>U</strong> é o número de meses já usados até o pedido de cancelamento.</li></ul>
     <p>9.2. <strong>Contagem dos meses usados:</strong> conta-se cada mês de assinatura iniciado, inclusive o mês em curso na data do pedido. O acesso continua até o fim desse mês.</p>
     <p>9.3. <strong>Nada é cobrado sobre os meses que faltam.</strong> A multa não inclui nenhuma outra taxa, juro ou penalidade pelo cancelamento.</p>
-    <p>9.4. <strong>Teto: no plano anual, o total pago pelo Assinante nunca passa do preço anual contratado.</strong> No anual em 12 cobranças, o preço anual contratado é o total das 12 cobranças da cláusula 4.3. Total pago quer dizer as cobranças já pagas, mais a multa, menos a devolução. Se a fórmula da cláusula 9.1 der mais do que isso:</p>
+    <p>9.4. <strong>Teto: no plano anual, o total pago pelo Assinante nunca passa do preço anual contratado.</strong> No anual em 12 cobranças, o preço anual contratado é o total das 12 cobranças. Total pago quer dizer as cobranças já pagas, mais a multa, menos a devolução. Se a fórmula da cláusula 9.1 der mais do que isso:</p>
     <ul><li>a multa fica limitada à diferença entre o preço anual e o que o Assinante já pagou;</li><li>no anual à vista, a multa fica limitada ao valor dos meses não usados.</li></ul>
     <p>9.5. <strong>Anual pago à vista:</strong> a Data10 devolve o valor dos meses não usados, já descontada a multa:</p>
     <p class="formula"><strong>Devolução = Preço anual − (Preço mensal × U)</strong>, nunca menor que zero.</p>
@@ -111,17 +113,7 @@ import PageHero from '../components/PageHero.astro';
     <ul><li>serviço não entregue como descrito na cláusula 1;</li><li>serviço fora do ar por mais de 7 (sete) dias corridos (cláusula 12.3);</li><li>mudança destes Termos ou do preço recusada pelo Assinante;</li><li>cobrança indevida não corrigida;</li></ul>
     <ul class="alineas"><li>c) por encerramento do produto pela Data10.</li></ul>
     <p>Nesses casos, a Data10 devolve por inteiro, em até 7 (sete) dias, o valor dos meses não usados, calculado pelo preço anual ÷ 12.</p>
-    <p>9.8. <strong>Exemplo de cálculo</strong> (só ilustrativo, com os preços cheios do Padrão: mensal R$ 380,00; anual R$ 3.900,00, ou seja, R$ 325,00 por mês; diferença de R$ 55,00 por mês usado):</p>
-    <div class="tabela"><table>
-    <thead><tr><th scope="col">Meses usados (U)</th><th scope="col">Multa pela fórmula (R$ 55 × U)</th><th scope="col">Multa com o teto (9.4)</th><th scope="col">Anual à vista: devolução ao Assinante</th><th scope="col">Anual em 12 cobranças: já pago + multa</th></tr></thead>
-    <tbody>
-    <tr><td>1</td><td>R$ 55,00</td><td>R$ 55,00</td><td>R$ 3.520,00</td><td>R$ 325,00 + R$ 55,00 = R$ 380,00</td></tr>
-    <tr><td>3</td><td>R$ 165,00</td><td>R$ 165,00</td><td>R$ 2.760,00</td><td>R$ 975,00 + R$ 165,00 = R$ 1.140,00</td></tr>
-    <tr><td>6</td><td>R$ 330,00</td><td>R$ 330,00</td><td>R$ 1.620,00</td><td>R$ 1.950,00 + R$ 330,00 = R$ 2.280,00</td></tr>
-    <tr><td>10</td><td>R$ 550,00</td><td>R$ 550,00</td><td>R$ 100,00</td><td>R$ 3.250,00 + R$ 550,00 = R$ 3.800,00</td></tr>
-    <tr><td>11</td><td>R$ 605,00</td><td>R$ 325,00</td><td>R$ 0,00</td><td>R$ 3.575,00 + R$ 325,00 = R$ 3.900,00</td></tr>
-    </tbody></table></div>
-    <p>Em todas as linhas, o Assinante paga pelos meses usados o mesmo que pagaria no plano mensal (R$ 380,00 × U), sem passar do preço anual. Nos outros pacotes e no preço de lançamento, a conta é a mesma, com os preços da cláusula 4.3.</p>
+    <p>9.8. <strong>Exemplo de cálculo</strong>, com valores <strong>fictícios</strong>, só para mostrar a conta: preço mensal R$ 100,00 e preço anual R$ 1.080,00 (R$ 90,00 por mês), com diferença de R$ 10,00 por mês usado. Cancelando com 3 meses usados, a multa é R$ 30,00. No anual à vista, a devolução é R$ 780,00 (R$ 1.080,00 − R$ 100,00 × 3). Nos dois casos, o Assinante paga pelos meses usados o mesmo que pagaria no plano mensal, sem passar do preço anual. <strong>A conta com os valores do pacote do Assinante</strong> é enviada no WhatsApp na contratação do plano anual, quando ele pedir, e no cancelamento (cláusula 8.1).</p>
     <h2>Cláusula 10. Obrigações da Data10</h2>
     <p>10.1. Entregar o conteúdo do pacote contratado, conforme a cláusula 1.</p>
     <p>10.2. Informar a fonte das informações de editais e prazos.</p>
@@ -152,15 +144,11 @@ import PageHero from '../components/PageHero.astro';
     <h2>Cláusula 17. Disposições finais</h2>
     <p>17.1. Se uma cláusula for considerada inválida, as demais continuam valendo.</p>
     <p>17.2. Em caso de dúvida, estes Termos são interpretados da forma mais favorável ao Assinante.</p>
-    <p>17.3. Versão 1, publicada em 1º de dezembro de 2026.</p>
+    <p>17.3. Versão 2, publicada em 3 de dezembro de 2026. Substitui a versão 1, de 1º de dezembro de 2026. Para quem aceitou a versão 1, a versão 2 vale depois do novo aceite pelo WhatsApp (cláusula 3.3).</p>
   </article>
 </BaseLayout>
 
 <style>
-  .termos .tabela { overflow-x: auto; margin: 1rem 0 1.5rem; }
-  .termos table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  .termos th, .termos td { border: 1px solid var(--color-border); padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
-  .termos th { background: var(--color-emerald-50); }
   .termos ul.alineas { list-style: none; padding-left: 1rem; }
   .termos .formula { padding: 0.6rem 0.9rem; border-left: 3px solid var(--color-emerald-500); background: var(--color-emerald-50); }
 </style>
