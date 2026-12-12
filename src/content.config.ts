@@ -2,8 +2,8 @@
 // aprovação do Diego (o Marketing escreve, o Diego aprova, o escritório grava
 // aqui e o deploy sai sozinho). Um arquivo por post: src/content/blog/<slug>.md,
 // com a capa opcional em src/assets/blog/<slug>.<ext>.
-// Os posts antigos, feitos à mão em src/pages/blog/<slug>.astro, continuam
-// valendo (lista em src/data/blog-posts.mjs).
+// Post escrito à mão segue o mesmo formato: um .md aqui, sem página própria
+// (desde 12/12/2026 não existe mais post em src/pages/blog/<slug>.astro).
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';

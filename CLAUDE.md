@@ -82,21 +82,24 @@ descrição:
   Merge só com ela verde.
 - **i18n**: nenhum — site só em português. A versão antiga tinha
   pt/en/es; não recriar essa estrutura sem pedido explícito.
-- **Conteúdo**: sem content collections, sem Markdown — cada página é um
-  `.astro` em `src/pages/`, com texto direto no componente. O Blog
-  (`/blog/`) segue o mesmo padrão: cada post é um `.astro` em
-  `src/pages/blog/`, usando `src/layouts/BlogPostLayout.astro`. A listagem
-  (`src/pages/blog/index.astro`) lê os metadados (título, resumo, data) de
-  `src/data/blog-posts.mjs` — ao criar um post novo, acrescentar uma
-  entrada lá também. Post mais recente primeiro na lista.
-- **Posts automáticos (desde 26/11/2026)**: o escritório da Data10
-  (`data10-escritorio`, ADR 0030) publica os posts do Marketing **depois da
-  aprovação do Diego**, gravando direto no `main`: `src/content/blog/<slug>.md`
-  (Markdown com título, descrição, resumo, data, tempo de leitura e capa) e a
-  capa em `src/assets/blog/<slug>.<ext>`. É a única content collection do
-  site (`src/content.config.ts`); a página é `src/pages/blog/[slug].astro` e a
-  listagem junta os dois tipos de post. Não renomear essas pastas sem mudar
-  o escritório junto.
+- **Conteúdo**: as páginas institucionais não usam content collection nem
+  Markdown — cada página é um `.astro` em `src/pages/`, com texto direto no
+  componente. A exceção é o Blog (abaixo).
+- **Blog (formato único desde 12/12/2026)**: todo post é um Markdown em
+  `src/content/blog/<slug>.md` (título, descrição, resumo, data, tempo de
+  leitura e capa no cabeçalho), com a capa em `src/assets/blog/<slug>.<ext>`.
+  É a única content collection do site (`src/content.config.ts`); a página
+  é `src/pages/blog/[slug].astro` (layout `BlogPostLayout.astro`) e a
+  listagem (`src/pages/blog/index.astro`) lê a coleção e ordena pela data,
+  mais novo primeiro. Não existe mais post em `.astro` nem
+  `src/data/blog-posts.mjs`.
+  - **Posts automáticos (desde 26/11/2026)**: o escritório da Data10
+    (`data10-escritorio`, ADR 0030) publica os posts do Marketing **depois
+    da aprovação do Diego**, gravando direto no `main` nesse mesmo formato.
+    Não renomear essas pastas sem mudar o escritório junto, e não mexer nos
+    posts dele sem o Diego pedir.
+  - **Post escrito à mão**: criar o `.md` e a capa do mesmo jeito; links
+    internos no Markdown com caminho absoluto (`/sistema/`).
 - **Redirecionamentos**: `src/data/legacy-redirects.mjs` tem as 157 URLs do
   site antigo redirecionadas (via `redirects` do `astro.config.mjs`) pra
   home ou página equivalente. GitHub Pages não tem 301 real — são páginas
