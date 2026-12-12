@@ -6,6 +6,12 @@ const whatsappNumber = '5583998217771';
 const whatsappMessage = 'Olá! Vim pelo site da Data10 e gostaria de saber mais sobre os serviços.';
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 const email = 'contato@data10.app.br';
+
+// Formulário: envio pelo Web3Forms (https://web3forms.com), que repassa a
+// mensagem pro e-mail contato@data10.app.br sem guardar cópia. A chave de
+// acesso é PÚBLICA por natureza (o próprio Web3Forms orienta deixá-la no
+// HTML; ela só serve pra mandar mensagem pra esse e-mail) — não é segredo.
+const web3formsKey = '1cc07feb-8934-491e-a014-9824a8cb25c1';
 ---
 
 <BaseLayout
@@ -43,11 +49,20 @@ const email = 'contato@data10.app.br';
       <div data-reveal class="mt-14 rounded-[--radius-card] border border-border bg-surface p-8">
         <h2 class="font-heading text-xl font-bold text-ink-900">Ou envie uma mensagem</h2>
         <p class="mt-2 text-sm text-ink-500">
-          Este formulário abre seu aplicativo de e-mail com a mensagem pronta para enviar, mas não envia nada
-          automaticamente sem a sua confirmação.
+          A mensagem chega no e-mail da Data10 e a resposta vai pro e-mail que você informar.
         </p>
 
-        <form action={`mailto:${email}`} method="post" enctype="text/plain" class="mt-6 flex flex-col gap-4">
+        <form
+          id="form-contato"
+          action="https://api.web3forms.com/submit"
+          method="POST"
+          class="mt-6 flex flex-col gap-4"
+        >
+          <input type="hidden" name="access_key" value={web3formsKey} />
+          <input type="hidden" name="subject" value="Nova mensagem pelo site da Data10" />
+          <input type="hidden" name="from_name" value="Site Data10" />
+          <input type="hidden" name="redirect" value="https://data10.app.br/contato/?enviado=1" />
+          <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
           <div>
             <label for="nome" class="mb-1.5 block text-sm font-medium text-ink-900">Nome</label>
             <input
@@ -55,6 +70,8 @@ const email = 'contato@data10.app.br';
               id="nome"
               name="Nome"
               required
+              autocomplete="name"
+              maxlength="120"
               class="w-full rounded-[--radius-control] border border-border bg-white px-4 py-2.5 text-ink-900 focus:border-emerald-500 focus:outline-none"
             />
           </div>
@@ -63,8 +80,10 @@ const email = 'contato@data10.app.br';
             <input
               type="email"
               id="email-contato"
-              name="Email"
+              name="email"
               required
+              autocomplete="email"
+              maxlength="200"
               class="w-full rounded-[--radius-control] border border-border bg-white px-4 py-2.5 text-ink-900 focus:border-emerald-500 focus:outline-none"
             />
           </div>
@@ -75,17 +94,65 @@ const email = 'contato@data10.app.br';
               name="Mensagem"
               rows="5"
               required
+              maxlength="5000"
               class="w-full rounded-[--radius-control] border border-border bg-white px-4 py-2.5 text-ink-900 focus:border-emerald-500 focus:outline-none"
             ></textarea>
           </div>
+          <p class="text-xs text-ink-500">
+            Usamos esses dados só para responder ao seu contato. Veja a <a href="/privacidade/" class="underline hover:text-emerald-700">Política de Privacidade</a>.
+          </p>
           <button
             type="submit"
-            class="self-start rounded-[--radius-control] bg-emerald-500 px-6 py-3 font-semibold text-navy-900 transition-colors hover:bg-emerald-600"
+            class="self-start rounded-[--radius-control] bg-emerald-500 px-6 py-3 font-semibold text-navy-900 transition-colors hover:bg-emerald-600 disabled:cursor-wait disabled:opacity-60"
           >
-            Preparar e-mail
+            Enviar mensagem
           </button>
+          <p id="form-contato-status" role="status" aria-live="polite" class="hidden rounded-[--radius-control] px-4 py-3 text-sm"></p>
         </form>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const form = document.getElementById('form-contato') as HTMLFormElement | null;
+  const status = document.getElementById('form-contato-status');
+
+  function mostrar(texto: string, ok: boolean) {
+    if (!status) return;
+    status.textContent = texto;
+    status.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-red-50', 'text-red-800');
+    status.classList.add(...(ok ? ['bg-emerald-50', 'text-emerald-800'] : ['bg-red-50', 'text-red-800']));
+  }
+
+  // Sem JavaScript, o formulário volta pra cá com ?enviado=1.
+  if (new URLSearchParams(location.search).get('enviado') === '1') {
+    mostrar('Mensagem enviada! Respondemos pelo e-mail que você informou.', true);
+  }
+
+  form?.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+    const botao = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    const dados = Object.fromEntries(new FormData(form));
+    delete dados.redirect;
+    if (botao) botao.disabled = true;
+    try {
+      const resposta = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(dados),
+      });
+      const json = await resposta.json().catch(() => ({}));
+      if (resposta.ok && json.success) {
+        form.reset();
+        mostrar('Mensagem enviada! Respondemos pelo e-mail que você informou.', true);
+      } else {
+        mostrar('Não deu pra enviar agora. Tente de novo em instantes ou chame no WhatsApp.', false);
+      }
+    } catch {
+      mostrar('Não deu pra enviar agora. Confira sua internet ou chame no WhatsApp.', false);
+    } finally {
+      if (botao) botao.disabled = false;
+    }
+  });
+</script>
