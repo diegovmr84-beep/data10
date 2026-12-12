@@ -52,8 +52,17 @@ const structuredData = {
   description:
     'Consultoria em produção de projetos para captação de recursos — leis de incentivo, editais, emendas parlamentares e patrocínio — além de criação de sites e aplicativos.',
   url: 'https://data10.app.br',
-  telephone: '+5583988319333',
+  // Sem `telephone` (desde 12/12/2026): o WhatsApp de atendimento é o robô
+  // da API e não recebe ligação, então o canal vai como link em contactPoint.
   email: 'contato@data10.app.br',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    url: 'https://wa.me/5583998217771',
+    email: 'contato@data10.app.br',
+    availableLanguage: 'pt-BR',
+    areaServed: 'BR',
+  },
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'João Pessoa',
