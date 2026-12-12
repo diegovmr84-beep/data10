@@ -15,8 +15,8 @@ interface Props {
 const { title, description, date, readingMinutes, cover, coverAlt } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const whatsappNumber = '5583998217771';
-const assistenteMessage = 'Quero conhecer o Assistente';
-const assistenteHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(assistenteMessage)}`;
+const conversaMessage = 'Quero uma conversa inicial gratuita';
+const conversaHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(conversaMessage)}`;
 
 // Imagem de capa também vira og:image/twitter:image (preview ao compartilhar
 // o link), recortada pra proporção 1200x630 que WhatsApp, Facebook e X
@@ -105,22 +105,22 @@ const structuredData = {
 
     <div class="bg-surface pb-20 pt-4 sm:pb-24">
       <div data-reveal class="mx-auto max-w-2xl rounded-[--radius-card] bg-navy-900 p-10 text-center text-white">
-        <h2 class="font-heading text-xl font-bold">Quer receber os editais da sua área toda semana?</h2>
-        <p class="mt-2 text-white/70">Conheça o Assistente Data10 - WhatsApp: editais, ideias de captação e lembretes direto no seu WhatsApp.</p>
+        <h2 class="font-heading text-xl font-bold">Quer ajuda pra tirar o seu projeto do papel?</h2>
+        <p class="mt-2 text-white/70">Comece por uma conversa inicial gratuita com o Diego, pelo WhatsApp: ele entende o seu caso e mostra os caminhos de captação.</p>
         <div class="mt-6 flex flex-wrap justify-center gap-3">
           <a
-            href={assistenteHref}
+            href={conversaHref}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-block rounded-[--radius-control] bg-emerald-500 px-6 py-3 font-semibold text-navy-900 transition-colors hover:bg-emerald-600"
           >
-            Conhecer o Assistente
+            Conversa inicial grátis
           </a>
           <a
-            href={`${base}/assistente-whatsapp/`}
+            href={`${base}/servicos-captacao/`}
             class="inline-block rounded-[--radius-control] border border-white/30 px-6 py-3 font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5"
           >
-            Ver como funciona
+            Conhecer a consultoria
           </a>
         </div>
       </div>

@@ -1,8 +1,8 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const whatsappNumber = '5583998217771';
-const assistenteMessage = 'Quero conhecer o Assistente';
-const assistenteHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(assistenteMessage)}`;
+const conversaMessage = 'Quero uma conversa inicial gratuita';
+const conversaHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(conversaMessage)}`;
 ---
 
 <section class="relative overflow-hidden bg-navy-900 pb-20 pt-32 text-white sm:pb-24 sm:pt-40">
@@ -26,23 +26,23 @@ const assistenteHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponen
       O caminho para <span class="text-emerald-400">captar recursos</span>
     </h1>
     <p data-reveal class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-      Do primeiro contato pelo WhatsApp até o sistema que produz o projeto sozinho, a Data10 leva você um degrau de
-      cada vez. Comece pelo Assistente Data10 - WhatsApp, sem compromisso.
+      Consultoria pessoa a pessoa pra produzir o seu projeto e captar, com apoio no WhatsApp e, quando você quiser,
+      um sistema pra seguir por conta própria. Comece por uma conversa inicial gratuita com o Diego.
     </p>
     <div data-reveal class="mt-9 flex flex-wrap justify-center gap-4">
       <a
-        href={assistenteHref}
+        href={conversaHref}
         target="_blank"
         rel="noopener noreferrer"
         class="rounded-[--radius-control] bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-navy-900 shadow-[0_8px_24px_rgba(16,185,129,0.35)] transition-colors hover:bg-emerald-600"
       >
-        Conhecer o Assistente no WhatsApp
+        Conversa inicial grátis
       </a>
       <a
         href="#degraus"
         class="rounded-[--radius-control] border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5"
       >
-        Ver os 3 degraus
+        Ver o caminho
       </a>
     </div>
   </div>
