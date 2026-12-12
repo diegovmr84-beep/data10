@@ -61,4 +61,5 @@ jobs:
           confere "aviso de cookie liberando o Analytics"  "grep -q 'data10:cookies-accepted' dist/index.html"
           confere "verificação do AdSense no cabeçalho"    "grep -q 'google-adsense-account' dist/index.html"
           confere "listagem do blog"                       "test -f dist/blog/index.html"
+          confere "feed RSS do blog"                       "grep -q '<rss version=' dist/rss.xml"
           exit $falhou
