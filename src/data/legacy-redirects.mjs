@@ -28,7 +28,8 @@ export const legacyRedirects = {
   '/es/blog/': '/',
   '/es/glossario/': '/',
   '/es/dashboards/': '/',
-  '/rss.xml': '/',
+  // '/rss.xml' saiu daqui em 12/12/2026: virou o feed RSS do blog novo
+  // (src/pages/rss.xml.ts).
   '/llms.txt': '/',
 
   // Posts do blog antigo (91) — sem equivalente 1:1 no novo site, todos

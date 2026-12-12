@@ -98,9 +98,12 @@ descrição:
     da aprovação do Diego**, gravando direto no `main` nesse mesmo formato.
     Não renomear essas pastas sem mudar o escritório junto, e não mexer nos
     posts dele sem o Diego pedir.
+  - **Feed RSS (desde 12/12/2026)**: `/rss.xml`, gerado por
+    `src/pages/rss.xml.ts` a partir da mesma coleção — post novo entra
+    sozinho. Link no `<head>` de todas as páginas e no fim da listagem.
   - **Post escrito à mão**: criar o `.md` e a capa do mesmo jeito; links
     internos no Markdown com caminho absoluto (`/sistema/`).
-- **Redirecionamentos**: `src/data/legacy-redirects.mjs` tem as 157 URLs do
+- **Redirecionamentos**: `src/data/legacy-redirects.mjs` tem as 156 URLs do
   site antigo redirecionadas (via `redirects` do `astro.config.mjs`) pra
   home ou página equivalente. GitHub Pages não tem 301 real — são páginas
   estáticas com meta-refresh + canonical. Não apagar esse arquivo.
