@@ -1,0 +1,64 @@
+# Verificação automática dos PRs.
+#
+# Monta o site do jeito que o deploy monta e confere se o essencial continua
+# no lugar (Google Analytics atrás do aceite de cookie, AdSense, domínio,
+# robots e sitemap). Não publica nada: o deploy continua só pelo main
+# (deploy.yml).
+
+name: Verificação do site
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificacao-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Montar e conferir o site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar o código do PR
+        uses: actions/checkout@v4
+
+      - name: Preparar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Montar o site
+        run: npm run build
+
+      - name: Conferir o essencial
+        run: |
+          falhou=0
+          confere() {
+            if eval "$2"; then
+              echo "OK    $1"
+            else
+              echo "::error::Faltando: $1"
+              falhou=1
+            fi
+          }
+          confere "página inicial"                         "test -f dist/index.html"
+          confere "página 404"                             "test -f dist/404.html"
+          confere "domínio (CNAME = data10.app.br)"        "grep -qx 'data10.app.br' dist/CNAME"
+          confere "ads.txt do AdSense"                     "grep -q 'pub-8302966077337193' dist/ads.txt"
+          confere "robots.txt"                             "test -f dist/robots.txt"
+          confere "sitemap"                                "test -f dist/sitemap-index.xml"
+          confere "Google Analytics (G-011YM3Q0J2)"        "grep -q 'G-011YM3Q0J2' dist/index.html"
+          confere "aviso de cookie liberando o Analytics"  "grep -q 'data10:cookies-accepted' dist/index.html"
+          confere "verificação do AdSense no cabeçalho"    "grep -q 'google-adsense-account' dist/index.html"
+          confere "listagem do blog"                       "test -f dist/blog/index.html"
+          exit $falhou
