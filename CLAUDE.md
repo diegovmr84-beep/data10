@@ -76,6 +76,10 @@ descrição:
   `public/CNAME`. Deploy automático a cada push em `main`
   (`.github/workflows/deploy.yml`) — **só builda a partir de `main`**, de
   propósito (nenhuma outra branch dispara deploy).
+- **Verificação dos PRs** (desde 12/12/2026): `.github/workflows/verificacao.yml`
+  roda em todo PR pro `main` — monta o site e confere o essencial (GA4 atrás
+  do aceite de cookie, AdSense, CNAME, robots, sitemap). Não publica nada.
+  Merge só com ela verde.
 - **i18n**: nenhum — site só em português. A versão antiga tinha
   pt/en/es; não recriar essa estrutura sem pedido explícito.
 - **Conteúdo**: sem content collections, sem Markdown — cada página é um
