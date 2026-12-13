@@ -4,30 +4,30 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const degraus = [
   {
     numero: 1,
-    title: 'Assistente Data10 - WhatsApp',
-    paraQuem: 'Pra qualquer pessoa ou organização que quer ficar por dentro da captação de recursos.',
-    beneficio: 'Editais da sua área, ideias de captação sem lei de incentivo e lembretes, direto no WhatsApp.',
-    href: `${base}/assistente-whatsapp/`,
-    cta: 'Conhecer o Assistente',
-    destaque: true,
-    icon: 'M12.04 2c-5.52 0-10 4.48-10 10 0 1.76.46 3.48 1.34 5L2 22l5.14-1.35a9.96 9.96 0 0 0 4.9 1.25h.01c5.52 0 10-4.48 10-10s-4.48-10-10.01-10Z',
-  },
-  {
-    numero: 2,
     title: 'Consultoria',
-    paraQuem: 'Pra quem quer alguém cuidando do projeto e da captação de ponta a ponta, junto com você.',
+    paraQuem: 'Pra começar: uma conversa inicial gratuita com o Diego, sobre o seu projeto.',
     beneficio: 'Atendimento pessoa a pessoa: produção do projeto, captação de recursos e prestação de contas.',
     href: `${base}/servicos-captacao/`,
     cta: 'Conhecer a consultoria',
-    destaque: false,
+    destaque: true,
     icon: 'M3 3v18h18M7 14l4-4 3 3 5-6',
+  },
+  {
+    numero: 2,
+    title: 'Assistente Data10 - WhatsApp',
+    paraQuem: 'Pra quem tem cadastro na Data10, por um valor simbólico.',
+    beneficio: 'Editais da sua área, ideias de captação sem lei de incentivo, modelos e lembretes, direto no WhatsApp.',
+    href: `${base}/assistente-whatsapp/`,
+    cta: 'Conhecer o Assistente',
+    destaque: false,
+    icon: 'M12.04 2c-5.52 0-10 4.48-10 10 0 1.76.46 3.48 1.34 5L2 22l5.14-1.35a9.96 9.96 0 0 0 4.9 1.25h.01c5.52 0 10-4.48 10-10s-4.48-10-10.01-10Z',
   },
   {
     numero: 3,
     title: 'Data10 Recursos',
     sub: '(o sistema)',
-    paraQuem: 'Pra quem já sabe produzir projeto e quer ferramenta própria pra ganhar tempo.',
-    beneficio: 'Sistema que mapeia os 7 caminhos de captação e leva você até o projeto pronto pra enviar.',
+    paraQuem: 'Pra quem quer captar por conta própria, com treinamento da Data10.',
+    beneficio: 'Assinatura do sistema que leva do objetivo ao projeto pronto e organiza o recurso aprovado.',
     href: `${base}/sistema/`,
     cta: 'Conhecer o sistema',
     destaque: false,
@@ -39,9 +39,9 @@ const degraus = [
 <section id="degraus" class="bg-surface py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="mx-auto max-w-2xl text-center">
-      <p class="text-sm font-semibold uppercase tracking-widest text-emerald-700">O caminho em 3 degraus</p>
-      <h2 class="mt-3 font-heading text-3xl font-bold text-ink-900 sm:text-4xl">Cada degrau leva você mais longe</h2>
-      <p class="mt-3 text-ink-500">Comece pelo mais simples e siga pro próximo quando fizer sentido pra você.</p>
+      <p class="text-sm font-semibold uppercase tracking-widest text-emerald-700">O caminho com a Data10</p>
+      <h2 class="mt-3 font-heading text-3xl font-bold text-ink-900 sm:text-4xl">Da conversa inicial à autonomia</h2>
+      <p class="mt-3 text-ink-500">Comece com o Diego ao seu lado e siga pro próximo degrau quando fizer sentido pra você.</p>
     </div>
 
     <div data-reveal-group class="mt-14 flex flex-col gap-6 lg:flex-row lg:items-stretch">

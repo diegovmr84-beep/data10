@@ -36,6 +36,15 @@ novas sem adaptação — é um negócio diferente.
      da consultoria.
 - **Mais um serviço**: sites e aplicativos sob medida (`/sites-aplicativos/`),
   com painel pro próprio cliente gerenciar o conteúdo depois da entrega.
+- **Funil (desde a publicação dos Termos v3, ADR 0062 do escritório)**:
+  conversa inicial gratuita com o Diego → Consultoria (degrau 1) →
+  Assistente Data10 no WhatsApp (degrau 2: pacote único, valor simbólico,
+  sem fidelidade, pra quem tem cadastro) → Sistema Data10 Recursos (degrau 3:
+  assinatura em pacotes Básico/Padrão/Premium por módulo, acesso liberado
+  pelo Diego). As chamadas do site levam pra "Conversa inicial grátis" no
+  WhatsApp. Preço nunca no site. O catálogo `src/data/pacotes.json` está na
+  versão 3 (`assistente` e `sistema`) e alimenta `/assistente-whatsapp/`,
+  `/sistema/` e `/termos-pacotes/`.
 - **Blog** (`/blog/`, desde 26/11/2026) — pra captar lead e virar link pra
   divulgar nas redes sociais. Posto conforme surge ideia/novidade, sem
   calendário fixo.
