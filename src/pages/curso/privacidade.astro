@@ -1,0 +1,54 @@
+---
+// Aviso de privacidade do curso (versão 2026-12-15, a mesma aceita no formulário de inscrição).
+// Controlador e e-mail do titular definidos pelo Diego em 15/12/2026: Data10 e contato@data10.app.br.
+import CursoLayout from '../../layouts/CursoLayout.astro';
+import { curso } from '../../data/curso';
+---
+
+<CursoLayout title="Privacidade · Imersão Data10" description="Como os dados das inscrições da imersão são tratados." noIndex>
+  <section class="secao">
+    <div class="largura"><div class="texto-pagina">
+      <h1>Aviso de privacidade do curso</h1>
+      <p><small>Versão de {curso.avisoVersao.split('-').reverse().join('/')}.</small></p>
+
+      <h2>Quem é o responsável</h2>
+      <p>Controlador dos dados: <strong>Data10</strong>, consultoria de Diego Valois da Mota Ribeiro, em João Pessoa/PB.</p>
+      <p>E-mail para pedidos do titular (acesso, correção ou exclusão): <a href="mailto:contato@data10.app.br">contato@data10.app.br</a>.</p>
+
+      <h2>Que dados coletamos</h2>
+      <ul>
+        <li><strong>Do participante:</strong> nome completo, associação ou instituição, função, WhatsApp e e-mail.</li>
+        <li><strong>De quem paga:</strong> nome ou razão social, CPF ou CNPJ, endereço completo e inscrição municipal (se tiver), que saem na nota fiscal.</li>
+        <li><strong>Da inscrição:</strong> forma de pagamento escolhida, situação do pagamento e a data do aceite deste aviso.</li>
+      </ul>
+      <p>Os dados do cartão e do Pix são preenchidos na página do Asaas, que processa o pagamento. Nós não recebemos os dados do cartão.</p>
+
+      <h2>Para que usamos os dados</h2>
+      <ul>
+        <li>Confirmar a inscrição e controlar as vagas.</li>
+        <li>Emitir a nota fiscal em nome de quem pagou.</li>
+        <li>Montar a lista de presença do dia.</li>
+        <li>Emitir o certificado, se houver.</li>
+        <li>Falar com você sobre o curso (horário, local e mudanças).</li>
+      </ul>
+      <p>Os dados não são usados para outra finalidade nem vendidos.</p>
+
+      <h2>Com quem compartilhamos</h2>
+      <p>Com o <strong>Asaas</strong>, que processa o pagamento e a nota. Para isso, ele recebe o nome, o CPF ou CNPJ, o endereço e a inscrição municipal de quem paga, o e-mail e o WhatsApp.</p>
+
+      <h2>Onde e por quanto tempo guardamos</h2>
+      <p>Os dados ficam no banco de dados da Data10, com acesso só do responsável. Guardamos pelo tempo da organização do curso e do certificado e pelos prazos de guarda exigidos por lei para a parte fiscal. Depois, os dados são apagados.</p>
+
+      <h2>Estas páginas</h2>
+      <p>As páginas do curso não usam Google Analytics, pixel de anúncio nem cookies de rastreamento.</p>
+
+      <h2>Dúvidas</h2>
+      <p>
+        Telefone: <a href={curso.contato.tel}>{curso.contato.telefone}</a> ·
+        <a href={curso.contato.whatsapp} rel="noopener">WhatsApp</a> ·
+        <a href="mailto:contato@data10.app.br">contato@data10.app.br</a>
+      </p>
+      <p><a href="/curso/">Voltar para a página do curso</a></p>
+    </div></div>
+  </section>
+</CursoLayout>

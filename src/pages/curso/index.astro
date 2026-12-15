@@ -1,0 +1,193 @@
+---
+// Página de inscrição da imersão (turma 1). Os botões de pagamento vêm da rota pública
+// da função "fichas" (escritório, ADR 0064): links do Asaas e situação das inscrições.
+// A página não tem formulário e não coleta dados: cadastro e pagamento ficam no Asaas.
+import CursoLayout from '../../layouts/CursoLayout.astro';
+import { agentes, curso, entregas, perguntas } from '../../data/curso';
+
+const titulo = `${curso.titulo} · Imersão presencial · Data10`;
+const descricao = `${curso.formato} em João Pessoa, ${curso.dataCurta}. Crie agentes de IA para ajudar a sua associação a captar recursos. ${curso.investimento} por pessoa, ${curso.vagas} vagas.`;
+---
+
+<CursoLayout title={titulo} description={descricao}>
+  <section class="heroi" aria-labelledby="titulo-curso">
+    <svg class="heroi-arco" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#10B981" stroke-width="10" stroke-dasharray="250 600" stroke-linecap="round" transform="rotate(100 100 100)" />
+      <circle cx="100" cy="100" r="58" fill="none" stroke="#10B981" stroke-width="3" stroke-dasharray="120 600" stroke-linecap="round" transform="rotate(120 100 100)" opacity="0.6" />
+    </svg>
+    <div class="largura">
+      <span class="heroi-selo">{curso.formato}</span>
+      <h1 id="titulo-curso">Do chat aos agentes inteligentes na <em>captação</em></h1>
+      <p class="heroi-sub">{curso.subtitulo}</p>
+      <div class="heroi-acoes">
+        <a href="/curso/inscricao/" class="botao">Inscreva-se</a>
+        <a href="#como-funciona" class="botao botao-claro">Como funciona o dia</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="para-quem">
+    <div class="largura">
+      <h2 id="para-quem">Para quem é</h2>
+      <p class="secao-intro">Para pessoas que trabalham em associações e querem usar a inteligência artificial no dia a dia da captação de recursos.</p>
+      <ul class="lista-check">
+        <li>Gestão, secretaria, equipe administrativa e captação de associações.</li>
+        <li>Não precisa saber programar.</li>
+        <li>Basta trazer o seu notebook. O Claude é usado no plano gratuito.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao secao-clara" aria-labelledby="o-que-leva">
+    <div class="largura">
+      <h2 id="o-que-leva">O que você leva do dia</h2>
+      <p class="secao-intro">Você sai com quatro entregas feitas para a sua associação.</p>
+      <div class="grade grade-4">
+        {entregas.map((e, i) => (
+          <article class="cartao">
+            <span class="cartao-num" aria-hidden="true">{i + 1}</span>
+            <h3>{e.titulo}</h3>
+            <p>{e.texto}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="agentes">
+    <div class="largura">
+      <h2 id="agentes">Agentes que você vai conhecer</h2>
+      <p class="secao-intro">Exemplos de agentes de captação trabalhados no curso. Cada um prepara um material para a equipe revisar.</p>
+      <div class="grade grade-3">
+        {agentes.map((a) => (
+          <article class="cartao cartao-agente">
+            <h3>{a.nome}</h3>
+            <p>{a.texto}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" class="secao secao-creme" aria-labelledby="titulo-dia">
+    <div class="largura">
+      <h2 id="titulo-dia">Como funciona o dia</h2>
+      <div class="grade grade-2">
+        <article class="cartao periodo">
+          <h3>Manhã <span class="periodo-hora">8h30 às 12h00</span></h3>
+          <ul class="lista-check">
+            <li>Do chat ao agente</li>
+            <li>Mapa de tarefas da associação</li>
+            <li>Regras de uso e cuidados com dados (LGPD)</li>
+          </ul>
+        </article>
+        <article class="cartao periodo">
+          <h3>Tarde <span class="periodo-hora">13h30 às 17h30</span></h3>
+          <ul class="lista-check">
+            <li>Criação de dois agentes no Claude, com testes</li>
+            <li>Calendário de agentes</li>
+            <li>Coffee break</li>
+          </ul>
+        </article>
+      </div>
+      <p class="inscricao-nota" style="margin-top:1rem">Almoço livre, das 12h00 às 13h30 (não incluído).</p>
+    </div>
+  </section>
+
+  <section class="secao secao-escura" aria-labelledby="controle">
+    <div class="largura">
+      <h2 id="controle">Você no controle</h2>
+      <div class="destaque" style="margin-bottom:1.5rem">
+        <p>O agente <strong>prepara</strong>. Quem decide, assina e envia é sempre uma pessoa da associação.</p>
+      </div>
+      <ul class="lista-check">
+        <li>Cuidados com dados pessoais e com a LGPD: o que não deve ir para a IA.</li>
+        <li>No curso, todos os exercícios usam exemplos fictícios.</li>
+        <li>A IA pode ajudar a ganhar tempo na preparação, mas não decide pela associação nem garante resultado.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="informacoes">
+    <div class="largura">
+      <h2 id="informacoes">Informações práticas</h2>
+      <dl class="info">
+        <div><dt>Data</dt><dd>{curso.data}</dd></div>
+        <div><dt>Horário</dt><dd>{curso.horario}</dd></div>
+        <div>
+          <dt>Local</dt>
+          <dd>
+            {curso.local.nome}<br />
+            {curso.local.endereco}, {curso.local.cidade}, {curso.local.cep}<br />
+            <a href={curso.local.mapa} target="_blank" rel="noopener">Ver no mapa</a>
+          </dd>
+        </div>
+        <div><dt>O que levar</dt><dd>{curso.levar}</dd></div>
+        <div><dt>Intervalos</dt><dd>{curso.almoco}. {curso.coffee}.</dd></div>
+        <div><dt>Instrutor</dt><dd>{curso.instrutor}</dd></div>
+      </dl>
+
+      <!-- Seções ainda não definidas pelo Diego: prontas e escondidas até ter o texto. -->
+      <div hidden data-a-detalhar="certificado"><h3>Certificado</h3><p>[A detalhar]</p></div>
+      <div hidden data-a-detalhar="cancelamento"><h3>Cancelamento</h3><p>[A detalhar]</p></div>
+      <div hidden data-a-detalhar="instrutor"><h3>Sobre o instrutor</h3><p>[A detalhar]</p></div>
+      <div hidden data-a-detalhar="parceria"><h3>A parceria</h3><p>[A detalhar]</p></div>
+    </div>
+  </section>
+
+  <section id="inscricao" class="secao secao-clara" aria-labelledby="titulo-inscricao">
+    <div class="largura"><div class="inscricao-caixa">
+      <h2 id="titulo-inscricao">Investimento</h2>
+      <p class="preco">{curso.investimento} <small>{curso.investimentoNota}</small></p>
+      <p>{curso.vagas} vagas. Pagamento por {curso.pagamento}. Inscrições até {curso.inscricoesAte}.</p>
+
+      <div data-inscricao data-url={curso.situacaoUrl}>
+        <p class="inscricao-estado" data-estado>Consultando as vagas...</p>
+        <div class="inscricao-acoes inscricao-acoes-uma" data-botoes hidden>
+          <a class="botao" href="/curso/inscricao/">Inscreva-se</a>
+        </div>
+      </div>
+      <noscript>
+        <p class="inscricao-estado">Para se inscrever, fale com a gente pelo <a href={curso.contato.whatsapp}>WhatsApp</a> ou pelo telefone <a href={curso.contato.tel}>{curso.contato.telefone}</a>.</p>
+      </noscript>
+      <p class="inscricao-nota">Primeiro você preenche o cadastro do participante. No fim, aparece o botão para pagar no Asaas. A vaga fica garantida quando o pagamento é confirmado.</p>
+    </div></div>
+  </section>
+
+  <section class="secao" aria-labelledby="perguntas">
+    <div class="largura"><div class="texto-pagina">
+      <h2 id="perguntas">Perguntas frequentes</h2>
+      {perguntas.map((q) => (
+        <details class="pergunta">
+          <summary>{q.p}</summary>
+          <p>{q.r}</p>
+        </details>
+      ))}
+    </div></div>
+  </section>
+</CursoLayout>
+
+<script>
+  // Lê a situação das inscrições (sem contagem de vagas) e mostra o botão "Inscreva-se".
+  const caixa = document.querySelector<HTMLElement>('[data-inscricao]');
+  if (caixa) {
+    const estado = caixa.querySelector<HTMLElement>('[data-estado]')!;
+    const botoes = caixa.querySelector<HTMLElement>('[data-botoes]')!;
+    const contato = 'fale com a gente pelo WhatsApp (83) 3034-7181.';
+    fetch(caixa.dataset.url!, { credentials: 'omit' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: { situacao?: string }) => {
+        if (d.situacao === 'aberto') {
+          estado.textContent = 'Vagas disponíveis.';
+          botoes.hidden = false;
+        } else if (d.situacao === 'encerrado') {
+          estado.textContent = 'Inscrições encerradas.';
+        } else {
+          estado.textContent = 'As inscrições abrem em breve. Se quiser garantir sua vaga, ' + contato;
+        }
+      })
+      .catch(() => {
+        estado.textContent = 'Não foi possível consultar as vagas agora. Tente de novo em instantes ou ' + contato;
+      });
+  }
+</script>

@@ -1,0 +1,231 @@
+---
+// Cadastro antes do pagamento (ADR 0065 do escritório). O formulário manda os dados para a
+// função "fichas", que grava a inscrição no banco da Data10 e cria a cobrança no Asaas. O
+// link de pagamento só aparece no fim do cadastro. Sem Analytics e sem cookies.
+import CursoLayout from '../../layouts/CursoLayout.astro';
+import { curso } from '../../data/curso';
+
+const parcelas = Array.from({ length: curso.maxParcelas }, (_, i) => i + 1);
+const ufs = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+---
+
+<CursoLayout title="Inscrição · Imersão Data10" description="Cadastro do participante da imersão Do chat aos agentes inteligentes na captação." noIndex>
+  <section class="secao">
+    <div class="largura"><div class="form-curso">
+      <h1>Inscrição</h1>
+      <p><strong>{curso.titulo}</strong><br />{curso.data}, {curso.horario}. {curso.local.nome}, {curso.local.cidade}.</p>
+      <p>{curso.investimento} {curso.investimentoNota}. Cada participante faz a sua inscrição. A vaga fica garantida quando o pagamento é confirmado.</p>
+
+      <p class="inscricao-estado" data-estado>Consultando as vagas...</p>
+
+      <form data-form data-situacao={curso.situacaoUrl} data-envio={curso.inscricaoUrl} data-turma={curso.turma} hidden novalidate>
+        <fieldset>
+          <legend>Participante</legend>
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required minlength="3" maxlength="120" />
+          </div>
+          <div class="campo">
+            <label for="associacao">Associação ou instituição</label>
+            <input id="associacao" name="associacao" type="text" autocomplete="organization" required maxlength="160" />
+          </div>
+          <div class="campo">
+            <label for="funcao">Sua função na instituição</label>
+            <input id="funcao" name="funcao" type="text" autocomplete="organization-title" required maxlength="80" />
+          </div>
+          <div class="campo">
+            <label for="whatsapp">WhatsApp com DDD</label>
+            <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(83) 99999-9999" />
+          </div>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="160" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Nota fiscal</legend>
+          <p><small>A nota sai em nome de quem paga: você (CPF) ou a associação (CNPJ). Preencha com os dados do cadastro de quem paga.</small></p>
+          <div class="campo">
+            <label for="pagador_nome">Nome ou razão social de quem paga</label>
+            <input id="pagador_nome" name="pagador_nome" type="text" required maxlength="160" />
+          </div>
+          <div class="campo">
+            <label for="pagador_doc">CPF ou CNPJ de quem paga</label>
+            <input id="pagador_doc" name="pagador_doc" type="text" inputmode="numeric" required maxlength="18" />
+          </div>
+          <div class="campo">
+            <label for="pagador_im">Inscrição municipal <span class="suave">(se tiver, para CNPJ)</span></label>
+            <input id="pagador_im" name="pagador_im" type="text" maxlength="20" />
+          </div>
+          <p><small>Endereço de quem paga (o mesmo do CPF ou do CNPJ):</small></p>
+          <div class="campo">
+            <label for="pagador_cep">CEP</label>
+            <input id="pagador_cep" name="pagador_cep" type="text" inputmode="numeric" autocomplete="postal-code" required maxlength="9" placeholder="00000-000" />
+          </div>
+          <div class="campo">
+            <label for="pagador_logradouro">Rua, avenida</label>
+            <input id="pagador_logradouro" name="pagador_logradouro" type="text" autocomplete="address-line1" required maxlength="160" />
+          </div>
+          <div class="campo-dupla">
+            <div class="campo">
+              <label for="pagador_numero">Número</label>
+              <input id="pagador_numero" name="pagador_numero" type="text" required maxlength="20" placeholder="ou S/N" />
+            </div>
+            <div class="campo">
+              <label for="pagador_complemento">Complemento <span class="suave">(opcional)</span></label>
+              <input id="pagador_complemento" name="pagador_complemento" type="text" autocomplete="address-line2" maxlength="100" />
+            </div>
+          </div>
+          <div class="campo">
+            <label for="pagador_bairro">Bairro</label>
+            <input id="pagador_bairro" name="pagador_bairro" type="text" required maxlength="80" />
+          </div>
+          <div class="campo-dupla">
+            <div class="campo">
+              <label for="pagador_cidade">Cidade</label>
+              <input id="pagador_cidade" name="pagador_cidade" type="text" autocomplete="address-level2" required maxlength="80" />
+            </div>
+            <div class="campo">
+              <label for="pagador_uf">Estado (UF)</label>
+              <select id="pagador_uf" name="pagador_uf" autocomplete="address-level1" required>
+                <option value="">Escolha</option>
+                {ufs.map((u) => <option value={u}>{u}</option>)}
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Forma de pagamento</legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="pagamento" value="pix" required /> Pix</label>
+            {parcelas.map((n) => (
+              <label class="opcao"><input type="radio" name="pagamento" value={`cartao-${n}`} /> Cartão {n === 1 ? 'à vista' : `em ${n}x`}</label>
+            ))}
+          </div>
+          <p><small>O pagamento é feito na página do Asaas.</small></p>
+        </fieldset>
+
+        <div class="armadilha" aria-hidden="true">
+          <label for="site">Não preencha</label>
+          <input id="site" name="site" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <label class="aceite">
+          <input type="checkbox" name="aceite" required />
+          <span>Li o <a href="/curso/privacidade/" target="_blank" rel="noopener">aviso de privacidade do curso</a> e concordo com o uso dos meus dados para a inscrição, a lista de presença, o certificado e a nota fiscal.</span>
+        </label>
+
+        <p class="form-erro" data-erro role="alert" hidden></p>
+        <p><small>Depois do cadastro, você tem 30 minutos para pagar.</small></p>
+        <button type="submit" class="botao" data-enviar>Continuar para o pagamento</button>
+      </form>
+
+      <div class="form-ok" data-ok hidden tabindex="-1">
+        <h2>Cadastro recebido</h2>
+        <p>Falta só o pagamento. Clique no botão para pagar no Asaas. <strong>O link vale por 30 minutos</strong>: depois disso, a cobrança é cancelada e é preciso fazer um novo cadastro. A vaga fica garantida quando o pagamento é confirmado.</p>
+        <a class="botao" data-pagar href="#" rel="noopener">Ir para o pagamento</a>
+        <p><small>O link também fica disponível por e-mail, enviado pelo Asaas. Se tiver dúvida, fale com a gente pelo <a href={curso.contato.whatsapp} rel="noopener">WhatsApp</a>.</small></p>
+      </div>
+
+      <noscript>
+        <p class="inscricao-estado">Para se inscrever, fale com a gente pelo <a href={curso.contato.whatsapp}>WhatsApp</a> ou pelo telefone <a href={curso.contato.tel}>{curso.contato.telefone}</a>.</p>
+      </noscript>
+      <p style="margin-top:1.5rem"><a href="/curso/">Voltar para a página do curso</a></p>
+    </div></div>
+  </section>
+</CursoLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+  const estado = document.querySelector<HTMLElement>('[data-estado]');
+  const ok = document.querySelector<HTMLElement>('[data-ok]');
+  const contato = 'fale com a gente pelo WhatsApp (83) 3034-7181.';
+  const seguro = (u: unknown) => (typeof u === 'string' && /^https:\/\/(www\.|sandbox\.)?asaas\.com\//.test(u) ? u : null);
+
+  if (form && estado && ok) {
+    const erro = form.querySelector<HTMLElement>('[data-erro]')!;
+    const enviar = form.querySelector<HTMLButtonElement>('[data-enviar]')!;
+    const pagar = ok.querySelector<HTMLAnchorElement>('[data-pagar]')!;
+
+    fetch(form.dataset.situacao!, { credentials: 'omit' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: { situacao?: string }) => {
+        if (d.situacao === 'aberto') {
+          estado.hidden = true;
+          form.hidden = false;
+        } else if (d.situacao === 'encerrado') {
+          estado.textContent = 'Inscrições encerradas.';
+        } else {
+          estado.textContent = 'As inscrições abrem em breve. Se quiser garantir sua vaga, ' + contato;
+        }
+      })
+      .catch(() => {
+        estado.textContent = 'Não foi possível consultar as vagas agora. Tente de novo em instantes ou ' + contato;
+      });
+
+    const mostrarErro = (m: string) => {
+      erro.textContent = m;
+      erro.hidden = false;
+    };
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      erro.hidden = true;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const f = new FormData(form);
+      const pagamento = String(f.get('pagamento') ?? '');
+      const corpo = {
+        turma: form.dataset.turma,
+        nome: f.get('nome'),
+        associacao: f.get('associacao'),
+        funcao: f.get('funcao'),
+        whatsapp: f.get('whatsapp'),
+        email: f.get('email'),
+        pagador_nome: f.get('pagador_nome'),
+        pagador_doc: f.get('pagador_doc'),
+        pagador_im: f.get('pagador_im'),
+        pagador_cep: f.get('pagador_cep'),
+        pagador_logradouro: f.get('pagador_logradouro'),
+        pagador_numero: f.get('pagador_numero'),
+        pagador_complemento: f.get('pagador_complemento'),
+        pagador_bairro: f.get('pagador_bairro'),
+        pagador_cidade: f.get('pagador_cidade'),
+        pagador_uf: f.get('pagador_uf'),
+        forma: pagamento === 'pix' ? 'pix' : 'cartao',
+        parcelas: pagamento === 'pix' ? 1 : Number(pagamento.replace('cartao-', '')),
+        aceite: f.get('aceite') === 'on',
+        site: f.get('site'),
+      };
+      enviar.disabled = true;
+      enviar.textContent = 'Enviando...';
+      fetch(form.dataset.envio!, {
+        method: 'POST',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(corpo),
+      })
+        .then(async (r) => ({ ok: r.ok, d: (await r.json().catch(() => ({}))) as { link?: unknown; erro?: unknown } }))
+        .then(({ ok: certo, d }) => {
+          const link = seguro(d.link);
+          if (certo && link) {
+            pagar.href = link;
+            form.hidden = true;
+            ok.hidden = false;
+            ok.focus();
+            return;
+          }
+          mostrarErro(typeof d.erro === 'string' ? d.erro : 'Não foi possível concluir agora. Tente de novo ou ' + contato);
+        })
+        .catch(() => mostrarErro('Não foi possível enviar agora. Confira a internet e tente de novo, ou ' + contato))
+        .finally(() => {
+          enviar.disabled = false;
+          enviar.textContent = 'Continuar para o pagamento';
+        });
+    });
+  }
+</script>

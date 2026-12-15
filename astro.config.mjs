@@ -23,7 +23,7 @@ export default defineConfig({
     sitemap({
       // A página de privacidade é noindex (ver src/pages/privacidade.astro);
       // excluir do sitemap evita mandar sinal contraditório ao Google.
-      filter: (page) => !page.includes('/privacidade/'),
+      filter: (page) => !page.includes('/privacidade/') && !page.includes('/curso/obrigado/') && !page.includes('/curso/inscricao/'),
     }),
   ],
 
