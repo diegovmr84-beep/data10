@@ -6,6 +6,7 @@ import CursoLayout from '../../layouts/CursoLayout.astro';
 import { curso } from '../../data/curso';
 
 const parcelas = Array.from({ length: curso.maxParcelas }, (_, i) => i + 1);
+const ufs = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 ---
 
 <CursoLayout title="Inscrição · Imersão Data10" description="Cadastro do participante da imersão Do chat aos agentes inteligentes na captação." noIndex>
@@ -44,7 +45,7 @@ const parcelas = Array.from({ length: curso.maxParcelas }, (_, i) => i + 1);
 
         <fieldset>
           <legend>Nota fiscal</legend>
-          <p><small>A nota sai em nome de quem paga: você (CPF) ou a associação (CNPJ).</small></p>
+          <p><small>A nota sai em nome de quem paga: você (CPF) ou a associação (CNPJ). Preencha com os dados do cadastro de quem paga.</small></p>
           <div class="campo">
             <label for="pagador_nome">Nome ou razão social de quem paga</label>
             <input id="pagador_nome" name="pagador_nome" type="text" required maxlength="160" />
@@ -52,6 +53,46 @@ const parcelas = Array.from({ length: curso.maxParcelas }, (_, i) => i + 1);
           <div class="campo">
             <label for="pagador_doc">CPF ou CNPJ de quem paga</label>
             <input id="pagador_doc" name="pagador_doc" type="text" inputmode="numeric" required maxlength="18" />
+          </div>
+          <div class="campo">
+            <label for="pagador_im">Inscrição municipal <span class="suave">(se tiver, para CNPJ)</span></label>
+            <input id="pagador_im" name="pagador_im" type="text" maxlength="20" />
+          </div>
+          <p><small>Endereço de quem paga (o mesmo do CPF ou do CNPJ):</small></p>
+          <div class="campo">
+            <label for="pagador_cep">CEP</label>
+            <input id="pagador_cep" name="pagador_cep" type="text" inputmode="numeric" autocomplete="postal-code" required maxlength="9" placeholder="00000-000" />
+          </div>
+          <div class="campo">
+            <label for="pagador_logradouro">Rua, avenida</label>
+            <input id="pagador_logradouro" name="pagador_logradouro" type="text" autocomplete="address-line1" required maxlength="160" />
+          </div>
+          <div class="campo-dupla">
+            <div class="campo">
+              <label for="pagador_numero">Número</label>
+              <input id="pagador_numero" name="pagador_numero" type="text" required maxlength="20" placeholder="ou S/N" />
+            </div>
+            <div class="campo">
+              <label for="pagador_complemento">Complemento <span class="suave">(opcional)</span></label>
+              <input id="pagador_complemento" name="pagador_complemento" type="text" autocomplete="address-line2" maxlength="100" />
+            </div>
+          </div>
+          <div class="campo">
+            <label for="pagador_bairro">Bairro</label>
+            <input id="pagador_bairro" name="pagador_bairro" type="text" required maxlength="80" />
+          </div>
+          <div class="campo-dupla">
+            <div class="campo">
+              <label for="pagador_cidade">Cidade</label>
+              <input id="pagador_cidade" name="pagador_cidade" type="text" autocomplete="address-level2" required maxlength="80" />
+            </div>
+            <div class="campo">
+              <label for="pagador_uf">Estado (UF)</label>
+              <select id="pagador_uf" name="pagador_uf" autocomplete="address-level1" required>
+                <option value="">Escolha</option>
+                {ufs.map((u) => <option value={u}>{u}</option>)}
+              </select>
+            </div>
           </div>
         </fieldset>
 
@@ -146,6 +187,14 @@ const parcelas = Array.from({ length: curso.maxParcelas }, (_, i) => i + 1);
         email: f.get('email'),
         pagador_nome: f.get('pagador_nome'),
         pagador_doc: f.get('pagador_doc'),
+        pagador_im: f.get('pagador_im'),
+        pagador_cep: f.get('pagador_cep'),
+        pagador_logradouro: f.get('pagador_logradouro'),
+        pagador_numero: f.get('pagador_numero'),
+        pagador_complemento: f.get('pagador_complemento'),
+        pagador_bairro: f.get('pagador_bairro'),
+        pagador_cidade: f.get('pagador_cidade'),
+        pagador_uf: f.get('pagador_uf'),
         forma: pagamento === 'pix' ? 'pix' : 'cartao',
         parcelas: pagamento === 'pix' ? 1 : Number(pagamento.replace('cartao-', '')),
         aceite: f.get('aceite') === 'on',
