@@ -118,6 +118,19 @@ descrição:
   home ou página equivalente. GitHub Pages não tem 301 real — são páginas
   estáticas com meta-refresh + canonical. Não apagar esse arquivo.
 
+## Página do curso (`/curso/`, desde 15/12/2026)
+
+- Inscrição da imersão "Do chat aos agentes inteligentes na captação" (turma 1, 19/01/2027).
+  Textos e dados em `src/data/curso.ts`; páginas em `src/pages/curso/` (`index`, `obrigado`,
+  `privacidade`); layout próprio `src/layouts/CursoLayout.astro`, **sem Analytics, sem aviso de
+  cookie e sem Google Fonts** (IBM Plex pelo `@fontsource`), estilos em `src/styles/curso.css`.
+- Os botões de pagamento vêm da rota pública `GET .../functions/v1/fichas/curso?turma=...` do
+  escritório (ADR 0064 do `data10-escritorio`): situação (`aberto`, `encerrado`, `em_breve`) e os
+  links do Asaas. A página não tem formulário nem coleta dado pessoal.
+- Telefone de ligação só nesta página, a pedido do Diego (contato do curso).
+- O que ainda não foi definido (certificado, cancelamento, instrutor, parceria, controlador e
+  e-mail do titular) fica como `[A detalhar]`, escondido ou marcado. Não preencher sem o Diego.
+
 ## O que nunca mexer sem necessidade clara
 
 Esses itens já estavam configurados e funcionando — qualquer PR que mexa

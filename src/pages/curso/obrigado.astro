@@ -1,0 +1,38 @@
+---
+// Volta do Asaas depois do pagamento (callback.successUrl do link, ADR 0064 do escritório).
+import CursoLayout from '../../layouts/CursoLayout.astro';
+import { curso } from '../../data/curso';
+---
+
+<CursoLayout title="Inscrição recebida · Imersão Data10" description="O que acontece depois do pagamento da imersão." noIndex>
+  <section class="secao">
+    <div class="largura"><div class="texto-pagina">
+      <h1>Obrigado pela inscrição</h1>
+      <p>Recebemos o seu pagamento pelo Asaas. <strong>A confirmação chega pelo Asaas</strong>, no e-mail informado no pagamento. Se pagou no cartão, a aprovação pode levar alguns instantes.</p>
+
+      <h2>Anote</h2>
+      <dl class="info">
+        <div><dt>Curso</dt><dd>{curso.titulo}</dd></div>
+        <div><dt>Data</dt><dd>{curso.data}</dd></div>
+        <div><dt>Horário</dt><dd>{curso.horario}</dd></div>
+        <div>
+          <dt>Local</dt>
+          <dd>
+            {curso.local.nome}<br />
+            {curso.local.endereco}, {curso.local.cidade}, {curso.local.cep}<br />
+            <a href={curso.local.mapa} target="_blank" rel="noopener">Ver no mapa</a>
+          </dd>
+        </div>
+        <div><dt>O que levar</dt><dd>{curso.levar}</dd></div>
+        <div><dt>Intervalos</dt><dd>{curso.almoco}. {curso.coffee}.</dd></div>
+      </dl>
+
+      <h2>Dúvidas</h2>
+      <p>
+        Telefone: <a href={curso.contato.tel}>{curso.contato.telefone}</a> ·
+        <a href={curso.contato.whatsapp} rel="noopener">WhatsApp</a>
+      </p>
+      <p><a href="/curso/">Voltar para a página do curso</a></p>
+    </div></div>
+  </section>
+</CursoLayout>

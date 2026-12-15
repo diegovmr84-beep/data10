@@ -11,9 +11,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.2.7",
     "@astrojs/sitemap": "^3.7.3",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-serif": "^5.3.1",
     "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.2.7",
     "tailwindcss": "^4.3.3"
   }
 }
