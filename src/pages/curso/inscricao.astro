@@ -118,12 +118,13 @@ const ufs = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO R
         </label>
 
         <p class="form-erro" data-erro role="alert" hidden></p>
+        <p><small>Depois do cadastro, você tem 30 minutos para pagar.</small></p>
         <button type="submit" class="botao" data-enviar>Continuar para o pagamento</button>
       </form>
 
       <div class="form-ok" data-ok hidden tabindex="-1">
         <h2>Cadastro recebido</h2>
-        <p>Falta só o pagamento. Clique no botão para pagar no Asaas. A vaga fica garantida quando o pagamento é confirmado.</p>
+        <p>Falta só o pagamento. Clique no botão para pagar no Asaas. <strong>O link vale por 30 minutos</strong>: depois disso, a cobrança é cancelada e é preciso fazer um novo cadastro. A vaga fica garantida quando o pagamento é confirmado.</p>
         <a class="botao" data-pagar href="#" rel="noopener">Ir para o pagamento</a>
         <p><small>O link também fica disponível por e-mail, enviado pelo Asaas. Se tiver dúvida, fale com a gente pelo <a href={curso.contato.whatsapp} rel="noopener">WhatsApp</a>.</small></p>
       </div>
