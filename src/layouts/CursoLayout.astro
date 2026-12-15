@@ -1,0 +1,91 @@
+---
+// Layout das páginas do curso (/curso/...). Separado do BaseLayout de propósito:
+// sem Google Analytics, sem aviso de cookie e sem fontes do Google (IBM Plex vem do
+// próprio site, pelo @fontsource). A página do curso não coleta dados pessoais.
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans/700.css';
+import '@fontsource/ibm-plex-serif/600.css';
+import '@fontsource/ibm-plex-serif/700.css';
+import '../styles/curso.css';
+import { Image } from 'astro:assets';
+import logoData10 from '../assets/curso/data10-horizontal.webp';
+import logoTerzo from '../assets/parceiros/terzo-contabilidade-texto-branco.webp';
+import { curso } from '../data/curso';
+
+interface Props {
+  title: string;
+  description: string;
+  noIndex?: boolean;
+}
+
+const { title, description, noIndex = false } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/curso/compartilhar.png', Astro.site).toString();
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B1F3A" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Data10" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Logo da Data10" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <slot name="head" />
+  </head>
+  <body class="curso">
+    <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+    <header class="topo">
+      <div class="largura topo-linha">
+        <a href="/curso/" class="topo-logo">
+          <Image src={logoData10} alt="Data10" width={168} height={60} loading="eager" />
+        </a>
+        <a href="/curso/#inscricao" class="botao botao-pequeno">Inscreva-se</a>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <slot />
+    </main>
+
+    <footer class="rodape">
+      <div class="largura rodape-grade">
+        <div>
+          <p class="rodape-titulo">Dúvidas sobre o curso</p>
+          <p>
+            Telefone: <a href={curso.contato.tel}>{curso.contato.telefone}</a><br />
+            <a href={curso.contato.whatsapp} rel="noopener">Falar pelo WhatsApp</a>
+          </p>
+          <p><a href="/curso/privacidade/">Aviso de privacidade do curso</a></p>
+        </div>
+        <div class="rodape-parceria">
+          <p class="rodape-titulo">Em parceria com</p>
+          <Image src={logoTerzo} alt="Terzo Contabilidade" width={180} class="logo-terzo" />
+        </div>
+      </div>
+      <div class="largura rodape-fim">
+        <p>Curso oferecido pela <a href="/">Data10</a> · data10.app.br</p>
+      </div>
+    </footer>
+  </body>
+</html>

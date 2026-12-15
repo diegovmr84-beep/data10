@@ -1,0 +1,39 @@
+---
+// Aviso de privacidade curto do curso. Controlador e e-mail do titular ainda não definidos
+// pelo Diego: ficam marcados como [A detalhar], sem texto inventado.
+import CursoLayout from '../../layouts/CursoLayout.astro';
+import { curso } from '../../data/curso';
+---
+
+<CursoLayout title="Privacidade · Imersão Data10" description="Como os dados das inscrições da imersão são tratados." noIndex>
+  <section class="secao">
+    <div class="largura"><div class="texto-pagina">
+      <h1>Aviso de privacidade do curso</h1>
+
+      <h2>Esta página não coleta dados</h2>
+      <p>A página do curso não tem formulário, não usa Google Analytics, pixel de anúncio nem cookies de rastreamento.</p>
+
+      <h2>Pagamento e cadastro pelo Asaas</h2>
+      <p>A inscrição é feita na página de pagamento do Asaas. Lá você informa seus dados de cadastro e de pagamento, que são tratados pelo Asaas. Do nosso lado, guardamos só a situação de cada pagamento (pago, estornado ou cancelado) e a data, para controlar as vagas.</p>
+
+      <h2>Para que usamos os dados</h2>
+      <ul>
+        <li>Confirmar a inscrição e emitir a nota fiscal em nome de quem pagou.</li>
+        <li>Montar a lista de presença do dia.</li>
+        <li>Emitir o certificado, se houver.</li>
+      </ul>
+      <p>Os dados não são usados para outra finalidade.</p>
+
+      <h2>Quem é o responsável e como pedir seus dados</h2>
+      <p>Controlador dos dados: <span class="marcador">[A detalhar]</span>.</p>
+      <p>E-mail para pedidos do titular (acesso, correção ou exclusão): <span class="marcador">[A detalhar]</span>.</p>
+
+      <h2>Dúvidas</h2>
+      <p>
+        Telefone: <a href={curso.contato.tel}>{curso.contato.telefone}</a> ·
+        <a href={curso.contato.whatsapp} rel="noopener">WhatsApp</a>
+      </p>
+      <p><a href="/curso/">Voltar para a página do curso</a></p>
+    </div></div>
+  </section>
+</CursoLayout>
