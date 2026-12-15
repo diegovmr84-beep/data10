@@ -127,7 +127,7 @@ descrição:
 - A situação vem da rota pública `GET .../functions/v1/fichas/curso?turma=...` do escritório
   (ADR 0064 do `data10-escritorio`): `aberto`, `encerrado` ou `em_breve`, sem contagem.
 - **Cadastro antes do pagamento** (ADR 0065 do escritório, 15/12/2026): todo "Inscreva-se" leva a
-  `/curso/inscricao/`, que manda o cadastro (participante, quem paga com CPF/CNPJ, forma de
+  `/curso/inscricao/`, que manda o cadastro (participante, quem paga com CPF/CNPJ, endereço e inscrição municipal, forma de
   pagamento e aceite do aviso) para `POST .../fichas/curso-inscricao`; a função grava no banco
   Data10 Clientes e devolve o link de pagamento do Asaas daquela inscrição. Aviso de privacidade
   em `/curso/privacidade/` (controlador Data10, `contato@data10.app.br`); mudou o texto, mude
