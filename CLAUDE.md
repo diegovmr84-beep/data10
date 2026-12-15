@@ -145,6 +145,10 @@ neles merece atenção redobrada:
   `G-011YM3Q0J2`), carregado só depois do aceite de cookie.
 - `<meta name="google-adsense-account">` em `BaseLayout.astro` + `public/ads.txt`
   (`pub-8302966077337193`) — verificação do AdSense.
+  **AdSense recusado em 15/12/2026** ("conteúdo de baixo valor"): o Diego
+  decidiu não insistir, porque anúncio não combina com um site que existe pra
+  levar à conversa inicial. A meta e o `ads.txt` ficam (não atrapalham). Não
+  pedir revisão nem mexer nisso sem novo pedido dele.
 - `public/CNAME` (`data10.app.br`) e `site`/`base` em `astro.config.mjs`.
 - `public/robots.txt` e o mecanismo de sitemap (`@astrojs/sitemap`).
 - O gate de cookie em `CookieConsent.astro` (evento
