@@ -36,6 +36,12 @@ export const curso = {
   // Rota pública da função "fichas" (escritório da Data10, ADR 0064): situação e links do Asaas.
   situacaoUrl:
     'https://wqvopxhtseggbeglkdox.supabase.co/functions/v1/fichas/curso?turma=agentes-ia-2027-01',
+  // Cadastro antes do pagamento (ADR 0065 do escritório): o formulário manda para esta rota,
+  // que grava a inscrição e devolve o link de pagamento do Asaas daquela inscrição.
+  inscricaoUrl: 'https://wqvopxhtseggbeglkdox.supabase.co/functions/v1/fichas/curso-inscricao',
+  maxParcelas: 3,
+  // Versão do aviso de privacidade aceito no formulário (data da página /curso/privacidade/).
+  avisoVersao: '2026-12-15',
 } as const;
 
 export const entregas = [
@@ -59,7 +65,7 @@ export const perguntas = [
   { p: 'O que preciso levar?', r: 'Seu notebook.' },
   { p: 'O almoço está incluído?', r: 'Não. O almoço é livre, das 12h00 às 13h30. À tarde há coffee break.' },
   { p: 'A inscrição é por pessoa?', r: 'Sim. O investimento é de R$ 250,00 por pessoa. Se a associação for com duas pessoas, cada uma faz a sua inscrição.' },
-  { p: 'Como faço o pagamento?', r: 'Pelo Asaas, por Pix ou cartão de crédito em até 3x. Seus dados de cadastro e de pagamento são preenchidos na página do Asaas, não neste site.' },
+  { p: 'Como faço a inscrição?', r: 'Clique em "Inscreva-se", preencha o cadastro do participante e escolha a forma de pagamento. No fim do cadastro, aparece o botão para pagar no Asaas, por Pix ou cartão de crédito em até 3x. A vaga fica garantida quando o pagamento é confirmado.' },
   { p: 'Em nome de quem sai a nota fiscal?', r: 'Em nome de quem paga: pessoa física (CPF) ou associação (CNPJ).' },
   { p: 'Até quando posso me inscrever?', r: 'Até 18/01/2027, ou até as vagas acabarem.' },
 ];
