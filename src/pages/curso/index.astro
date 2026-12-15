@@ -20,7 +20,7 @@ const descricao = `${curso.formato} em João Pessoa, ${curso.dataCurta}. Crie ag
       <h1 id="titulo-curso">Do chat aos agentes inteligentes na <em>captação</em></h1>
       <p class="heroi-sub">{curso.subtitulo}</p>
       <div class="heroi-acoes">
-        <a href="#inscricao" class="botao">Garantir minha vaga</a>
+        <a href="/curso/inscricao/" class="botao">Inscreva-se</a>
         <a href="#como-funciona" class="botao botao-claro">Como funciona o dia</a>
       </div>
     </div>
@@ -143,15 +143,14 @@ const descricao = `${curso.formato} em João Pessoa, ${curso.dataCurta}. Crie ag
 
       <div data-inscricao data-url={curso.situacaoUrl}>
         <p class="inscricao-estado" data-estado>Consultando as vagas...</p>
-        <div class="inscricao-acoes" data-botoes hidden>
-          <a class="botao" data-pix href="#inscricao">Pagar com Pix</a>
-          <a class="botao botao-contorno" data-cartao href="#inscricao">Cartão em até 3x</a>
+        <div class="inscricao-acoes inscricao-acoes-uma" data-botoes hidden>
+          <a class="botao" href="/curso/inscricao/">Inscreva-se</a>
         </div>
       </div>
       <noscript>
         <p class="inscricao-estado">Para se inscrever, fale com a gente pelo <a href={curso.contato.whatsapp}>WhatsApp</a> ou pelo telefone <a href={curso.contato.tel}>{curso.contato.telefone}</a>.</p>
       </noscript>
-      <p class="inscricao-nota">O pagamento é feito na página do Asaas, onde você informa seus dados. Depois do pagamento, a confirmação chega pelo Asaas.</p>
+      <p class="inscricao-nota">Primeiro você preenche o cadastro do participante. No fim, aparece o botão para pagar no Asaas. A vaga fica garantida quando o pagamento é confirmado.</p>
     </div></div>
   </section>
 
@@ -169,24 +168,17 @@ const descricao = `${curso.formato} em João Pessoa, ${curso.dataCurta}. Crie ag
 </CursoLayout>
 
 <script>
-  // Lê a situação das inscrições (sem contagem de vagas) e liga os botões aos links do Asaas.
+  // Lê a situação das inscrições (sem contagem de vagas) e mostra o botão "Inscreva-se".
   const caixa = document.querySelector<HTMLElement>('[data-inscricao]');
   if (caixa) {
     const estado = caixa.querySelector<HTMLElement>('[data-estado]')!;
     const botoes = caixa.querySelector<HTMLElement>('[data-botoes]')!;
-    const pix = caixa.querySelector<HTMLAnchorElement>('[data-pix]')!;
-    const cartao = caixa.querySelector<HTMLAnchorElement>('[data-cartao]')!;
     const contato = 'fale com a gente pelo WhatsApp (83) 3034-7181.';
-    const seguro = (u: unknown) => (typeof u === 'string' && /^https:\/\/(www\.|sandbox\.)?asaas\.com\//.test(u) ? u : null);
     fetch(caixa.dataset.url!, { credentials: 'omit' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: { situacao?: string; pix_url?: unknown; cartao_url?: unknown }) => {
-        const urlPix = seguro(d.pix_url);
-        const urlCartao = seguro(d.cartao_url);
-        if (d.situacao === 'aberto' && (urlPix || urlCartao)) {
+      .then((d: { situacao?: string }) => {
+        if (d.situacao === 'aberto') {
           estado.textContent = 'Vagas disponíveis.';
-          if (urlPix) pix.href = urlPix; else pix.hidden = true;
-          if (urlCartao) cartao.href = urlCartao; else cartao.hidden = true;
           botoes.hidden = false;
         } else if (d.situacao === 'encerrado') {
           estado.textContent = 'Inscrições encerradas.';
@@ -195,7 +187,7 @@ const descricao = `${curso.formato} em João Pessoa, ${curso.dataCurta}. Crie ag
         }
       })
       .catch(() => {
-        estado.textContent = 'Não foi possível carregar o pagamento agora. Tente de novo em instantes ou ' + contato;
+        estado.textContent = 'Não foi possível consultar as vagas agora. Tente de novo em instantes ou ' + contato;
       });
   }
 </script>

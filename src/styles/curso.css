@@ -159,6 +159,31 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .inscricao-caixa { max-width: 560px; }
 .inscricao-acoes { display: grid; gap: 12px; margin: 1.25rem 0 0.75rem; }
 @media (min-width: 640px) { .inscricao-acoes { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 640px) { .inscricao-acoes-uma { grid-template-columns: 1fr; max-width: 320px; } }
+
+/* Formulário de inscrição (cadastro antes do pagamento) */
+.form-curso { max-width: 640px; }
+.form-curso fieldset { border: 1px solid var(--linha); border-radius: var(--raio); padding: 1rem 1rem 0.5rem; margin: 0 0 1.25rem; }
+.form-curso legend { font-family: var(--serif); font-weight: 600; color: var(--marinho); padding: 0 0.4em; }
+.campo { display: grid; gap: 6px; margin-bottom: 1rem; }
+.campo label, .campo .rotulo { font-weight: 600; }
+.campo small { color: var(--texto-2); }
+.campo input[type="text"], .campo input[type="email"], .campo input[type="tel"] {
+  font: inherit; width: 100%; min-height: 48px; padding: 0.6em 0.8em;
+  border: 1px solid #9aa3b2; border-radius: 8px; background: var(--branco); color: var(--texto);
+}
+.opcoes { display: grid; gap: 8px; }
+@media (min-width: 640px) { .opcoes { grid-template-columns: 1fr 1fr; } }
+.opcao { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0.5em 0.8em; border: 1px solid var(--linha); border-radius: 8px; cursor: pointer; }
+.opcao input { width: 20px; height: 20px; accent-color: var(--verde-texto); }
+.aceite { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 1.25rem; }
+.aceite input { width: 20px; height: 20px; margin-top: 3px; flex: none; accent-color: var(--verde-texto); }
+.armadilha { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-erro { color: #b42318; font-weight: 600; }
+.form-ok { border: 2px solid var(--esmeralda); border-radius: var(--raio); padding: 1.25rem; background: #ecfdf5; }
+.form-ok .botao { margin: 0.75rem 0; }
+button.botao { font: inherit; font-weight: 600; cursor: pointer; }
+button.botao[disabled] { opacity: 0.6; cursor: wait; }
 .inscricao-estado { font-weight: 600; }
 .inscricao-nota { font-size: 0.95rem; color: var(--texto-2); }
 

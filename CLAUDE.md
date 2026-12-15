@@ -121,15 +121,20 @@ descrição:
 ## Página do curso (`/curso/`, desde 15/12/2026)
 
 - Inscrição da imersão "Do chat aos agentes inteligentes na captação" (turma 1, 19/01/2027).
-  Textos e dados em `src/data/curso.ts`; páginas em `src/pages/curso/` (`index`, `obrigado`,
+  Textos e dados em `src/data/curso.ts`; páginas em `src/pages/curso/` (`index`, `inscricao`, `obrigado`,
   `privacidade`); layout próprio `src/layouts/CursoLayout.astro`, **sem Analytics, sem aviso de
   cookie e sem Google Fonts** (IBM Plex pelo `@fontsource`), estilos em `src/styles/curso.css`.
-- Os botões de pagamento vêm da rota pública `GET .../functions/v1/fichas/curso?turma=...` do
-  escritório (ADR 0064 do `data10-escritorio`): situação (`aberto`, `encerrado`, `em_breve`) e os
-  links do Asaas. A página não tem formulário nem coleta dado pessoal.
+- A situação vem da rota pública `GET .../functions/v1/fichas/curso?turma=...` do escritório
+  (ADR 0064 do `data10-escritorio`): `aberto`, `encerrado` ou `em_breve`, sem contagem.
+- **Cadastro antes do pagamento** (ADR 0065 do escritório, 15/12/2026): todo "Inscreva-se" leva a
+  `/curso/inscricao/`, que manda o cadastro (participante, quem paga com CPF/CNPJ, forma de
+  pagamento e aceite do aviso) para `POST .../fichas/curso-inscricao`; a função grava no banco
+  Data10 Clientes e devolve o link de pagamento do Asaas daquela inscrição. Aviso de privacidade
+  em `/curso/privacidade/` (controlador Data10, `contato@data10.app.br`); mudou o texto, mude
+  `avisoVersao` em `src/data/curso.ts` e `AVISO_CURSO` no escritório juntos.
 - Telefone de ligação só nesta página, a pedido do Diego (contato do curso).
-- O que ainda não foi definido (certificado, cancelamento, instrutor, parceria, controlador e
-  e-mail do titular) fica como `[A detalhar]`, escondido ou marcado. Não preencher sem o Diego.
+- O que ainda não foi definido (certificado, cancelamento, instrutor e parceria) fica como
+  `[A detalhar]`, escondido ou marcado. Não preencher sem o Diego.
 
 ## O que nunca mexer sem necessidade clara
 
