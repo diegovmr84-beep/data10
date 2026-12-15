@@ -65,7 +65,7 @@ export const perguntas = [
   { p: 'O que preciso levar?', r: 'Seu notebook.' },
   { p: 'O almoço está incluído?', r: 'Não. O almoço é livre, das 12h00 às 13h30. À tarde há coffee break.' },
   { p: 'A inscrição é por pessoa?', r: 'Sim. O investimento é de R$ 250,00 por pessoa. Se a associação for com duas pessoas, cada uma faz a sua inscrição.' },
-  { p: 'Como faço a inscrição?', r: 'Clique em "Inscreva-se", preencha o cadastro do participante e escolha a forma de pagamento. No fim do cadastro, aparece o botão para pagar no Asaas, por Pix ou cartão de crédito em até 3x. A vaga fica garantida quando o pagamento é confirmado.' },
+  { p: 'Como faço a inscrição?', r: 'Clique em "Inscreva-se", preencha o cadastro do participante e escolha a forma de pagamento. No fim do cadastro, aparece o botão para pagar no Asaas, por Pix ou cartão de crédito em até 3x. O link de pagamento vale por 30 minutos, e a vaga fica garantida quando o pagamento é confirmado.' },
   { p: 'Em nome de quem sai a nota fiscal?', r: 'Em nome de quem paga: pessoa física (CPF) ou associação (CNPJ).' },
   { p: 'Até quando posso me inscrever?', r: 'Até 18/01/2027, ou até as vagas acabarem.' },
 ];
