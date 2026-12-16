@@ -12,8 +12,8 @@ export const curso = {
   dataCurta: '19/01/2027',
   inscricoesAte: '18/01/2027',
   horario: '8h30 às 12h00 e 13h30 às 17h30',
-  // Soma dos dois turnos; confirmada pelo Diego em 16/12/2026.
-  cargaHoraria: '7h30',
+  // Os dois turnos somam 7h30; o Diego arredondou para 8h em 16/12/2026 (página e certificado).
+  cargaHoraria: '8h',
   almoco: 'Almoço livre (não incluído), das 12h00 às 13h30',
   coffee: 'Coffee break à tarde',
   local: {
@@ -90,7 +90,7 @@ export const perguntas = [
   { p: 'A inscrição é por pessoa?', r: 'Sim. O investimento é de R$ 250,00 por pessoa. Se a associação for com duas pessoas, cada uma faz a sua inscrição.' },
   { p: 'Como faço a inscrição?', r: 'Clique em "Inscreva-se", preencha o cadastro do participante e escolha a forma de pagamento. No fim do cadastro, aparece o botão para pagar no Asaas, por Pix ou cartão de crédito em até 3x. O link de pagamento vale por 30 minutos, e a vaga fica garantida quando o pagamento é confirmado.' },
   { p: 'Em nome de quem sai a nota fiscal?', r: 'Em nome de quem paga: pessoa física (CPF) ou associação (CNPJ).' },
-  { p: 'Tem certificado?', r: 'Sim. O certificado, com carga horária de 7h30, é dado a quem estiver presente no curso. Não há prova.' },
+  { p: 'Tem certificado?', r: 'Sim. O certificado, com carga horária de 8h, é dado a quem estiver presente no curso. Não há prova.' },
   { p: 'E se eu desistir?', r: 'Em até 7 dias depois do pagamento, devolvemos 100% do valor (Código de Defesa do Consumidor, art. 49). Depois disso, não há devolução, mas você pode transferir a vaga para outra pessoa até a véspera, 18/01/2027.' },
   { p: 'Até quando posso me inscrever?', r: 'Até 18/01/2027, ou até as vagas acabarem.' },
 ];
