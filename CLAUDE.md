@@ -135,8 +135,8 @@ descrição:
 - Telefone de ligação só nesta página, a pedido do Diego (contato do curso).
 - Certificado (por presença, 8h), cancelamento (7 dias pelo CDC art. 49, depois transferência até a véspera) e apresentação do
   instrutor (mesma do `/sobre/`) confirmados pelo Diego em 16/12/2026, em `src/data/curso.ts`.
-- O que ainda não foi definido (texto da parceria) fica como
-  `[A detalhar]`, escondido ou marcado. Não preencher sem o Diego.
+- Parceria: "Realização Data10, em parceria com a Terzo Contabilidade" (Diego, 16/12/2026), em
+  `curso.realizacao`, nas informações práticas e no rodapé. Não há mais `[A detalhar]` na página.
 
 ## O que nunca mexer sem necessidade clara
 
