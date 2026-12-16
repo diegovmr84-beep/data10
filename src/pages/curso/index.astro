@@ -3,7 +3,7 @@
 // da função "fichas" (escritório, ADR 0064): links do Asaas e situação das inscrições.
 // A página não tem formulário e não coleta dados: cadastro e pagamento ficam no Asaas.
 import CursoLayout from '../../layouts/CursoLayout.astro';
-import { agentes, curso, entregas, perguntas } from '../../data/curso';
+import { agentes, cancelamento, curso, entregas, instrutorBio, perguntas } from '../../data/curso';
 
 const titulo = `${curso.titulo} · Imersão presencial · Data10`;
 const descricao = `${curso.formato} em João Pessoa, ${curso.dataCurta}. Crie agentes de IA para ajudar a sua associação a captar recursos. ${curso.investimento} por pessoa, ${curso.vagas} vagas.`;
@@ -114,6 +114,7 @@ const descricao = `${curso.formato} em João Pessoa, ${curso.dataCurta}. Crie ag
       <dl class="info">
         <div><dt>Data</dt><dd>{curso.data}</dd></div>
         <div><dt>Horário</dt><dd>{curso.horario}</dd></div>
+        <div><dt>Carga horária</dt><dd>{curso.cargaHoraria}</dd></div>
         <div>
           <dt>Local</dt>
           <dd>
@@ -128,9 +129,25 @@ const descricao = `${curso.formato} em João Pessoa, ${curso.dataCurta}. Crie ag
       </dl>
 
       <!-- Seções ainda não definidas pelo Diego: prontas e escondidas até ter o texto. -->
-      <div hidden data-a-detalhar="certificado"><h3>Certificado</h3><p>[A detalhar]</p></div>
-      <div hidden data-a-detalhar="cancelamento"><h3>Cancelamento</h3><p>[A detalhar]</p></div>
-      <div hidden data-a-detalhar="instrutor"><h3>Sobre o instrutor</h3><p>[A detalhar]</p></div>
+      <div class="grade grade-2" style="margin-top:2rem">
+        <article class="cartao">
+          <h3>Certificado</h3>
+          <p>Certificado de participação com carga horária de {curso.cargaHoraria}, dado a quem estiver presente no curso. Não há prova nem nota.</p>
+        </article>
+        <article class="cartao" id="cancelamento">
+          <h3>Cancelamento</h3>
+          <ul class="lista-check">
+            {cancelamento.map((c) => <li>{c}</li>)}
+          </ul>
+        </article>
+      </div>
+      <article class="cartao" style="margin-top:1.5rem" aria-labelledby="titulo-instrutor">
+        <h3 id="titulo-instrutor">Sobre o instrutor: {instrutorBio.nome}</h3>
+        <p>{instrutorBio.resumo}</p>
+        <ul class="lista-check">
+          {instrutorBio.itens.map((i) => <li>{i}</li>)}
+        </ul>
+      </article>
       <div hidden data-a-detalhar="parceria"><h3>A parceria</h3><p>[A detalhar]</p></div>
     </div>
   </section>

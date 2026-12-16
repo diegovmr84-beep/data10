@@ -12,6 +12,8 @@ export const curso = {
   dataCurta: '19/01/2027',
   inscricoesAte: '18/01/2027',
   horario: '8h30 às 12h00 e 13h30 às 17h30',
+  // Os dois turnos somam 7h30; o Diego arredondou para 8h em 16/12/2026 (página e certificado).
+  cargaHoraria: '8h',
   almoco: 'Almoço livre (não incluído), das 12h00 às 13h30',
   coffee: 'Coffee break à tarde',
   local: {
@@ -59,6 +61,27 @@ export const agentes = [
   { nome: 'Carta a apoiadores', texto: 'Prepara rascunhos de cartas e mensagens para apoiadores e parceiros.' },
 ];
 
+// Política de cancelamento confirmada pelo Diego em 16/12/2026.
+export const cancelamento = [
+  'Desistência em até 7 dias depois do pagamento: devolução integral, pela mesma forma de pagamento (direito de arrependimento das compras pela internet, Código de Defesa do Consumidor, Lei 8.078/1990, art. 49).',
+  'Depois de 7 dias, não há devolução. Até a véspera do curso (18/01/2027), a vaga pode ser transferida para outra pessoa, sem custo: basta avisar pelo (83)\u00a03034\u20117181 ou pelo e-mail contato@data10.app.br, com o nome da nova pessoa.',
+  'Se a Data10 cancelar ou adiar o curso, você escolhe entre a devolução integral e a vaga na nova data.',
+  'Falta no dia: sem devolução e sem certificado.',
+];
+
+// Mesma apresentação da página /sobre/ do site.
+export const instrutorBio = {
+  nome: 'Diego Valois da Mota Ribeiro',
+  resumo: 'À frente da Data10, consultoria em produção de projetos para captação de recursos, em João Pessoa/PB.',
+  itens: [
+    'Mais de 10 anos na educação superior: professor universitário e coordenador de curso superior.',
+    'CEO e responsável técnico em empresas de treinamento físico.',
+    'Assessoria técnica em organização da sociedade civil voltada ao esporte de alto rendimento.',
+    'Passagem por gestão esportiva em clube e em federação.',
+    'Criador do Data10 Recursos, sistema que conduz do objetivo ao projeto pronto para captar.',
+  ],
+};
+
 export const perguntas = [
   { p: 'Preciso saber programar?', r: 'Não. O curso é para quem trabalha em associações: gestão, secretaria, equipe administrativa e captação.' },
   { p: 'Preciso pagar alguma ferramenta?', r: 'Não. No curso, você usa o Claude no plano gratuito.' },
@@ -67,5 +90,7 @@ export const perguntas = [
   { p: 'A inscrição é por pessoa?', r: 'Sim. O investimento é de R$ 250,00 por pessoa. Se a associação for com duas pessoas, cada uma faz a sua inscrição.' },
   { p: 'Como faço a inscrição?', r: 'Clique em "Inscreva-se", preencha o cadastro do participante e escolha a forma de pagamento. No fim do cadastro, aparece o botão para pagar no Asaas, por Pix ou cartão de crédito em até 3x. O link de pagamento vale por 30 minutos, e a vaga fica garantida quando o pagamento é confirmado.' },
   { p: 'Em nome de quem sai a nota fiscal?', r: 'Em nome de quem paga: pessoa física (CPF) ou associação (CNPJ).' },
+  { p: 'Tem certificado?', r: 'Sim. O certificado, com carga horária de 8h, é dado a quem estiver presente no curso. Não há prova.' },
+  { p: 'E se eu desistir?', r: 'Em até 7 dias depois do pagamento, devolvemos 100% do valor (Código de Defesa do Consumidor, art. 49). Depois disso, não há devolução, mas você pode transferir a vaga para outra pessoa até a véspera, 18/01/2027.' },
   { p: 'Até quando posso me inscrever?', r: 'Até 18/01/2027, ou até as vagas acabarem.' },
 ];

@@ -133,7 +133,9 @@ descrição:
   em `/curso/privacidade/` (controlador Data10, `contato@data10.app.br`); mudou o texto, mude
   `avisoVersao` em `src/data/curso.ts` e `AVISO_CURSO` no escritório juntos.
 - Telefone de ligação só nesta página, a pedido do Diego (contato do curso).
-- O que ainda não foi definido (certificado, cancelamento, instrutor e parceria) fica como
+- Certificado (por presença, 8h), cancelamento (7 dias pelo CDC art. 49, depois transferência até a véspera) e apresentação do
+  instrutor (mesma do `/sobre/`) confirmados pelo Diego em 16/12/2026, em `src/data/curso.ts`.
+- O que ainda não foi definido (texto da parceria) fica como
   `[A detalhar]`, escondido ou marcado. Não preencher sem o Diego.
 
 ## O que nunca mexer sem necessidade clara
