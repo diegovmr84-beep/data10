@@ -7,6 +7,8 @@ export const curso = {
   titulo: 'Do chat aos agentes inteligentes na captação',
   subtitulo: 'A criação de um agente de IA para ajudar a sua associação a captar recursos',
   instrutor: 'Diego Valois (Data10)',
+  // Texto da parceria dado pelo Diego em 16/12/2026.
+  realizacao: 'Realização Data10, em parceria com a Terzo Contabilidade',
   formato: 'Imersão presencial de um dia',
   data: 'Terça-feira, 19 de janeiro de 2027',
   dataCurta: '19/01/2027',
