@@ -5,7 +5,7 @@ excerpt: "Os três são parcerias com o poder público, mas mudam quem propõe o
 date: "2026-12-29"
 readingMinutes: 4
 cover: "../../assets/blog/termo-de-fomento-colaboracao-ou-cooperacao-qual-e-o-da-sua-osc.png"
-coverAlt: "Card da Data10 com as três formas de parceria da Lei 13.019: fomento, colaboração e cooperação"
+coverAlt: "Mãos de duas pessoas analisando documentos impressos sobre uma mesa de madeira"
 ---
 
 Sua organização quer fazer uma parceria com a prefeitura, o governo do estado ou a União, e aí aparecem três nomes parecidos: **termo de fomento**, **termo de colaboração** e **acordo de cooperação**. Os três estão na Lei 13.019/2014, o Marco Regulatório das Organizações da Sociedade Civil (OSCs), mas não servem pra mesma coisa.
